@@ -41,6 +41,8 @@ enum ModuleRegistry {
                 modules: [InternetBoosterModule()]),
         Section(id: "privacy", title: "Privacy", systemImage: "hand.raised",
                 modules: [PrivacyModule()]),
+        Section(id: "vault", title: "Vault", systemImage: "lock.shield",
+                modules: [VaultModule()]),
         ]
         if batteryAvailable {
             result.insert(Section(id: "battery", title: "Battery", systemImage: "battery.100percent",

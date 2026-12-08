@@ -3,12 +3,12 @@ set -euo pipefail
 cd "${0:A:h}/.."
 
 display_version=${2:-$(<VERSION)}
-if [[ ! "$display_version" =~ '^[0-9]+\.[0-9]+(\.[0-9]+)?$' ]]; then
-  print -u2 "VERSION must have two or three dot-separated numeric components."
+if [[ ! "$display_version" =~ '^[0-9]+\.[0-9]+(\.[0-9]+)?(-beta)?$' ]]; then
+  print -u2 "VERSION must have two or three dot-separated numeric components, optionally suffixed -beta."
   exit 1
 fi
 # Strip leading zeros from each component without changing the display version.
-bundle_version=$(print -r -- "$display_version" | sed -E 's/(^|\.)0+([0-9])/\1\2/g')
+bundle_version=$(print -r -- "$display_version" | sed -E 's/-beta$//; s/(^|\.)0+([0-9])/\1\2/g')
 destination=${1:-build}/ForestRoute.app
 
 mkdir -p build

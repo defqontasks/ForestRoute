@@ -8,7 +8,7 @@ struct ModuleShellView: View {
         context.requiresFullDiskAccess && ModuleRegistry.diskCleanerModules.contains { $0.id == selectedModuleID }
     }
     private var isToolkitModule: Bool {
-        ["system-health", "startup-apps", "battery", "internet-booster", "privacy"].contains(selectedModuleID ?? "")
+        ["system-health", "startup-apps", "battery", "internet-booster", "privacy", "vault"].contains(selectedModuleID ?? "")
     }
 
     var body: some View {
@@ -38,7 +38,7 @@ struct ModuleShellView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(ForestTheme.window)
-            .navigationTitle("ForestRoute")
+            .navigationTitle("ForestRoute  BETA")
             .toolbar {
                 ToolbarItem {
                     ScanReportExport(results: context.scanResults, leftovers: context.leftovers)

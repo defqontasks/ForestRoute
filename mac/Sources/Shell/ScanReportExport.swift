@@ -19,7 +19,7 @@ struct ScanReportExport: View {
     private func save(as type: UTType) {
         guard let scan = results.summary else { return }
         let leftoverResult = leftovers.result
-        let version = Bundle.main.object(forInfoDictionaryKey: "FRDisplayVersion") as? String ?? "1.2.016"
+        let version = Bundle.main.object(forInfoDictionaryKey: "FRDisplayVersion") as? String ?? "1.2.026-beta"
         let panel = NSSavePanel()
         panel.allowedContentTypes = [type]
         panel.nameFieldStringValue = "ForestRoute Report.\(type.preferredFilenameExtension ?? "")"

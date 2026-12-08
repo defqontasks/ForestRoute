@@ -11,3 +11,7 @@ Scripts/make-dmg.sh        # ad-hoc signed DMG in dist/ (set NOTARY_PROFILE / SI
 Layout: `Sources/App` (entry point), `Sources/Shell` (window, sidebar, theme), `Sources/Core` (models and helpers), `Sources/Engine` (scanners and collectors), `Sources/Modules/<Name>` (one folder per sidebar section), `Tests/CoreTests`.
 
 Licensed under GPL-3.0-only, see the top-level `LICENSE`.
+
+## Vault beta
+
+This branch (`vault-beta`, version 1.2.026-beta) adds the encrypted **Vault** section. See [`VAULT-BETA.md`](VAULT-BETA.md). It is beta software: keep independent backups. Losing both the vault password and the recovery key permanently loses access, and ForestRoute cannot recover it.

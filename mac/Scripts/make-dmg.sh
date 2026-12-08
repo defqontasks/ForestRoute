@@ -4,7 +4,7 @@ cd "${0:A:h}/.."
 
 version=$(<VERSION)
 package_dir="$PWD/dist"
-live_dir="$PWD/dist/archive/$version"
+release_dir="$PWD/releases/$version"
 image_name="ForestRoute-$version.dmg"
 package_image="$package_dir/$image_name"
 clt_bin=/Library/Developer/CommandLineTools/usr/bin
@@ -26,7 +26,7 @@ staged_app="$stage/ForestRoute.app"
 image="$work_dir/$image_name"
 writable_image="$work_dir/writable.dmg"
 mkdir "$stage" "$mount_point"
-if [[ -e "$live_dir" || -L "$live_dir" || -e "$package_image" || -L "$package_image" ]]; then
+if [[ -e "$release_dir" || -L "$release_dir" || -e "$package_image" || -L "$package_image" ]]; then
   print -u2 "Release $version already has an archive or disk image."
   exit 1
 fi
@@ -101,13 +101,13 @@ codesign --verify --deep --strict --verbose=2 "$image_app"
 hdiutil detach "$mount_point"
 image_attached=NO
 
-mkdir -p "$package_dir" "$PWD/dist/archive"
-mkdir "$live_dir"
-mv "$staged_app" "$work_dir/BUILD.txt" "$live_dir/"
+mkdir -p "$package_dir" "$PWD/releases"
+mkdir "$release_dir"
+mv "$staged_app" "$work_dir/BUILD.txt" "$release_dir/"
 mv -n "$image" "$package_image"
 if [[ -e "$image" ]]; then
   print -u2 "Cannot replace $package_image."
   exit 1
 fi
 print -r -- "Packaged $package_image"
-print -r -- "Archived $live_dir/ForestRoute.app"
+print -r -- "Archived $release_dir/ForestRoute.app"

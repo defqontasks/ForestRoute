@@ -18,6 +18,7 @@ struct ModuleSidebar: View {
                             .accessibilityHidden(true)
                     }
                     Text("ForestRoute").font(ForestTheme.brand)
+                    Text("BETA").font(ForestTheme.caption).padding(.horizontal, 5).padding(.vertical, 2).background(ForestTheme.amber.opacity(0.2), in: Capsule())
                 }
                 .padding(.horizontal, 8)
                 .padding(.bottom, 21)

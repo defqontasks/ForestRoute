@@ -23,6 +23,7 @@ final class AppContext: ObservableObject {
     let quickCleanups = QuickCleanupsModel()
     let privacy = PrivacyModel()
     let duplicates = DuplicatesModel()
+    let vault = VaultModel()
 
     @Published private var activeScan: (id: UUID, task: Task<ScanSummary?, any Error>)?
 
