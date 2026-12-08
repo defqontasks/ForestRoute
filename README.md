@@ -1,13 +1,14 @@
 # ForestRoute
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![QuestPDF exception](https://img.shields.io/badge/exception-QuestPDF%20additional%20permission-blue.svg)](LICENSE-EXCEPTION)
 ![Platforms: macOS | Windows](https://img.shields.io/badge/platforms-macOS%20%7C%20Windows-lightgrey)
 ![100% offline](https://img.shields.io/badge/network-100%25%20offline-brightgreen)
 
 **ForestRoute is a free, open-source disk analyser and system toolkit for macOS and Windows.**
 Scan a drive, see exactly where the space went, clean it up safely, and keep an eye on your machine's health, all without an account, telemetry or any network access.
 
-Built by [Sam Smyth](https://github.com/defqontasks) / Vandata Studio. Licensed under **GPL-3.0-only**.
+Built by [Sam Smyth](https://github.com/defqontasks) / Vandata Studio. Licensed under **GPL-3.0-only WITH additional permission** (see [`LICENSE-EXCEPTION`](LICENSE-EXCEPTION)).
 
 > **100% offline.** ForestRoute never phones home, never uploads scan data and never downloads anything. Everything runs locally on your machine.
 
@@ -78,6 +79,7 @@ Or build it yourself from this source, which needs no trust in a prebuilt binary
 ## Licence
 
 ForestRoute is free software under the **GNU General Public License v3.0 only** (SPDX: `GPL-3.0-only`). See [`LICENSE`](LICENSE).
+The copyright holder, Sam Smyth, grants an additional permission under GPL-3.0 section 7 that allows ForestRoute to be combined and distributed with **QuestPDF** (used by the Windows PDF export) under QuestPDF's own licence. See [`LICENSE-EXCEPTION`](LICENSE-EXCEPTION).
 Third-party components and their licences are listed in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
 
 Copyright (C) 2026 Sam Smyth.

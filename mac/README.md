@@ -10,4 +10,4 @@ Scripts/make-dmg.sh        # ad-hoc signed DMG in dist/ (set NOTARY_PROFILE / SI
 
 Layout: `Sources/App` (entry point), `Sources/Shell` (window, sidebar, theme), `Sources/Core` (models and helpers), `Sources/Engine` (scanners and collectors), `Sources/Modules/<Name>` (one folder per sidebar section), `Tests/CoreTests`.
 
-Licensed under GPL-3.0-only, see the top-level `LICENSE`.
+Licensed under GPL-3.0-only WITH additional permission for QuestPDF, see the top-level `LICENSE` and `LICENSE-EXCEPTION`.
