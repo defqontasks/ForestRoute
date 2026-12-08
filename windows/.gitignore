@@ -1,0 +1,16 @@
+.vs/
+.idea/
+**/bin/
+**/obj/
+**/TestResults/
+**/publish/
+/dist/
+**/.cache/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+*.log
+*.binlog
+Thumbs.db

@@ -1,0 +1,19 @@
+{
+  "Version": 1,
+  "Root": "C:\\fixture",
+  "CapturedAtUtc": "2026-11-29T10:00:00Z",
+  "SkipSystemDirectories": true,
+  "Exclusions": [],
+  "Entries": [
+    { "RelativePath": "", "IsDirectory": true, "LogicalBytes": 0, "ChildrenKnown": true },
+    { "RelativePath": "docs", "IsDirectory": true, "LogicalBytes": 0, "ChildrenKnown": true },
+    { "RelativePath": "docs\\grow.log", "IsDirectory": false, "LogicalBytes": 100, "ChildrenKnown": true },
+    { "RelativePath": "docs\\same.txt", "IsDirectory": false, "LogicalBytes": 50, "ChildrenKnown": true },
+    { "RelativePath": "docs\\shrink.bin", "IsDirectory": false, "LogicalBytes": 90, "ChildrenKnown": true },
+    { "RelativePath": "old", "IsDirectory": true, "LogicalBytes": 0, "ChildrenKnown": true },
+    { "RelativePath": "old\\gone.bin", "IsDirectory": false, "LogicalBytes": 30, "ChildrenKnown": true },
+    { "RelativePath": "removed-empty", "IsDirectory": true, "LogicalBytes": 0, "ChildrenKnown": true },
+    { "RelativePath": "swap", "IsDirectory": false, "LogicalBytes": 7, "ChildrenKnown": true },
+    { "RelativePath": "zero", "IsDirectory": false, "LogicalBytes": 0, "ChildrenKnown": true }
+  ]
+}

@@ -1,0 +1,178 @@
+<Page x:Class="ForestRoute.Views.ExplorerPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:chrome="using:ForestRoute.Controls"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:local="using:ForestRoute.Views"
+      HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Loaded="Page_Loaded">
+    <Grid RowSpacing="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/><RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <chrome:SectionHeader SectionKey="disk-usage" Heading="Disk Usage" Subtitle="Explore your disk space and find what's taking up room.">
+            <chrome:SectionHeader.Actions>
+                <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" VerticalAlignment="Top">
+                    <Button x:Name="FullRescanButton" Content="Full rescan" Click="FullRescan_Click" IsEnabled="False"
+                            Style="{StaticResource ForestQuietButton}" ToolTipService.ToolTip="Invalidate the cache for this root and scan every included folder again"/>
+                    <Button x:Name="ExclusionsButton" Content="Exclusions" Click="Exclusions_Click" IsEnabled="False"
+                            Style="{StaticResource ForestQuietButton}"/>
+                </StackPanel>
+            </chrome:SectionHeader.Actions>
+        </chrome:SectionHeader>
+        <Grid Grid.Row="1" ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="210"/><ColumnDefinition Width="188"/><ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="128"/><ColumnDefinition Width="114"/>
+            </Grid.ColumnDefinitions>
+            <ComboBox x:Name="Drives" HorizontalAlignment="Stretch" Height="42" CornerRadius="11" FontSize="15" IsEnabled="False"
+                      AutomationProperties.Name="Drive to scan" SelectionChanged="Drives_SelectionChanged">
+                <ComboBox.ItemTemplate><DataTemplate><StackPanel Orientation="Horizontal" Spacing="12"><FontIcon Glyph="&#xEDA2;" FontSize="20"/><TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis"/></StackPanel></DataTemplate></ComboBox.ItemTemplate>
+            </ComboBox>
+            <Button x:Name="ChooseButton" Grid.Column="1" HorizontalAlignment="Stretch" IsEnabled="False" Click="ChooseFolder_Click" AutomationProperties.Name="Choose Folder">
+                <StackPanel Orientation="Horizontal" Spacing="12"><FontIcon Glyph="&#xE8B7;" FontSize="21"/><TextBlock Text="Choose Folder..."/></StackPanel>
+            </Button>
+            <Grid Grid.Column="2" Margin="12,0,0,0" MinWidth="140">
+                <TextBox x:Name="SearchInput" PlaceholderText="Search by name..." Padding="40,9,10,9" CornerRadius="11" FontSize="15"
+                         AutomationProperties.Name="Search by name" TextChanged="Search_TextChanged"/>
+                <FontIcon Glyph="&#xE721;" FontSize="19" Margin="14,0,0,0" HorizontalAlignment="Left" IsHitTestVisible="False"/>
+            </Grid>
+            <Button x:Name="ExportButton" Grid.Column="3" HorizontalAlignment="Stretch" IsEnabled="False" AutomationProperties.Name="Export options">
+                <StackPanel Orientation="Horizontal" Spacing="9"><FontIcon Glyph="&#xE74D;" FontSize="19"/><TextBlock Text="Export"/><FontIcon Glyph="&#xE70D;" FontSize="10"/></StackPanel>
+            </Button>
+            <Button x:Name="ScanButton" Grid.Column="4" HorizontalAlignment="Stretch" IsEnabled="False" Click="Scan_Click" Style="{StaticResource ForestScanButton}" AutomationProperties.Name="Scan">
+                <StackPanel Orientation="Horizontal" Spacing="11"><FontIcon x:Name="ScanGlyph" Glyph="&#xE768;" FontSize="18"/><TextBlock x:Name="ScanLabel" Text="Scan" Foreground="#052012" FontWeight="SemiBold"/></StackPanel>
+            </Button>
+        </Grid>
+        <Border Grid.Row="2" CornerRadius="{StaticResource ForestCardRadius}" BorderThickness="1" BorderBrush="{StaticResource ForestStroke}" Background="{StaticResource ForestSurface}">
+            <Grid Height="218">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="244"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <Grid Width="180" Height="180" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Ellipse Stroke="#24504A" StrokeThickness="17" Margin="4"/>
+                    <Path x:Name="UsageArc" Stroke="{StaticResource ForestLimeFill}" StrokeThickness="17" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="4">
+                        <FontIcon Glyph="&#xEDA2;" FontSize="28" Foreground="#C5E8E7" Margin="0,0,0,5"/>
+                        <TextBlock x:Name="RingSize" Text="0 B" FontSize="23" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Total Size" FontSize="14" HorizontalAlignment="Center" Foreground="{StaticResource ForestMuted}"/>
+                    </StackPanel>
+                </Grid>
+                <Grid Grid.Column="1" Margin="24,24,28,24" RowSpacing="14">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="14"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <!-- Decorative wave is entirely XAML, independent of any PNG. -->
+                    <Viewbox Width="470" Height="90" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-24,-28,0" IsHitTestVisible="False" Opacity="0.8">
+                        <Canvas Width="470" Height="90">
+                            <Path Data="M0,86 C96,20 146,28 224,58 C305,92 310,-18 470,-18 L470,0 C345,15 333,100 242,82 C145,55 94,39 0,90Z">
+                                <Path.Fill><LinearGradientBrush StartPoint="0,1" EndPoint="0.65,0"><GradientStop Color="#00173926"/><GradientStop Color="#2849E851" Offset="0.45"/><GradientStop Color="#8B9DFF70" Offset="0.73"/><GradientStop Color="#00173926" Offset="1"/></LinearGradientBrush></Path.Fill>
+                            </Path>
+                            <Path Data="M0,88 C104,31 158,45 230,72 C318,105 358,12 470,2 L470,40 C359,39 341,111 239,89 C140,65 84,48 0,90Z" Fill="#2844C971"/>
+                        </Canvas>
+                    </Viewbox>
+                    <StackPanel Orientation="Horizontal" Spacing="18" VerticalAlignment="Top">
+                        <FontIcon Glyph="&#xEDA2;" FontSize="34" VerticalAlignment="Top" Margin="0,5,0,0"/>
+                        <StackPanel Spacing="3"><TextBlock x:Name="DriveTitle" Text="Choose a drive or folder" FontSize="22" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/><TextBlock x:Name="CapacityText" Text="Your storage, clearly mapped." Foreground="{StaticResource ForestMuted}"/></StackPanel>
+                    </StackPanel>
+                    <Grid Grid.Row="1" Height="14">
+                        <Border Background="{StaticResource ForestTrack}" BorderBrush="#4A6168" BorderThickness="1" CornerRadius="7"/>
+                        <Grid x:Name="CapacityBar"><Grid.ColumnDefinitions><ColumnDefinition x:Name="UsedColumn" Width="0*"/><ColumnDefinition x:Name="FreeColumn" Width="1*"/></Grid.ColumnDefinitions><Border Background="{StaticResource ForestLimeFill}" CornerRadius="7"/></Grid>
+                    </Grid>
+                    <Grid Grid.Row="2" Margin="0,6,0,0" ColumnSpacing="16">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="0.8*"/></Grid.ColumnDefinitions>
+                        <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="48"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#163333" CornerRadius="14" Height="54"><FontIcon Glyph="&#xE8B7;" FontSize="25"/></Border><StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3"><TextBlock x:Name="ItemsValue" Text="0" Style="{StaticResource ForestStatValue}"/><TextBlock Text="Items" FontSize="14" Foreground="{StaticResource ForestMuted}"/></StackPanel></Grid>
+                        <Grid Grid.Column="1" ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="48"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#163333" CornerRadius="14" Height="54"><FontIcon Glyph="&#xE8A5;" FontSize="25"/></Border><StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3"><TextBlock x:Name="UsedValue" Text="—" Style="{StaticResource ForestStatValue}"/><TextBlock Text="Used Space" FontSize="14" Foreground="{StaticResource ForestMuted}"/></StackPanel></Grid>
+                        <Grid Grid.Column="2" ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="48"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#163333" CornerRadius="14" Height="54"><FontIcon Glyph="&#xE958;" FontSize="26"/></Border><StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3"><TextBlock x:Name="FreeValue" Text="—" Style="{StaticResource ForestStatValue}"/><TextBlock Text="Free Space" FontSize="14" Foreground="{StaticResource ForestMuted}"/></StackPanel></Grid>
+                        <Grid Grid.Column="3" ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="48"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#163333" CornerRadius="14" Height="54"><FontIcon Glyph="&#xEC4A;" FontSize="28" Foreground="{StaticResource ForestAccent}"/></Border><StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3"><TextBlock x:Name="UsageValue" Text="—" Style="{StaticResource ForestStatValue}"/><TextBlock Text="Usage" FontSize="14" Foreground="{StaticResource ForestMuted}"/></StackPanel></Grid>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Border>
+        <StackPanel Grid.Row="3" Spacing="8">
+            <Border x:Name="PermissionBanner" Visibility="Collapsed" Background="{StaticResource ForestWarningFill}" BorderBrush="#5D6031" BorderThickness="1" CornerRadius="12" Padding="18,5">
+                <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <FontIcon Glyph="&#xE7BA;" Foreground="{StaticResource ForestAmber}" FontSize="20"/>
+                    <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center" Margin="0,5">
+                        <TextBlock x:Name="PermissionText" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="PermissionStatus" Foreground="{StaticResource ForestMuted}" FontSize="13"/>
+                    </StackPanel>
+                    <Button Grid.Column="2" Content="Learn more" Style="{StaticResource ForestQuietButton}" Foreground="{StaticResource ForestAccent}" Click="Permissions_Click"/>
+                </Grid>
+            </Border>
+            <InfoBar x:Name="Notice" IsOpen="False" IsClosable="True" Severity="Warning"/>
+        </StackPanel>
+        <Border Grid.Row="4" Background="{StaticResource ForestSurface}" CornerRadius="{StaticResource ForestCardRadius}" BorderBrush="{StaticResource ForestSubtleStroke}" BorderThickness="1">
+            <Grid RowSpacing="0">
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                <Grid Margin="16,8,10,6" ColumnSpacing="12">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <Grid VerticalAlignment="Center">
+                        <BreadcrumbBar x:Name="Breadcrumbs" ItemClicked="Breadcrumbs_ItemClicked" AutomationProperties.Name="Current folder breadcrumbs"/>
+                        <TextBlock x:Name="RootHint" Text="Choose a folder or drive to begin" Foreground="{StaticResource ForestMuted}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    </Grid>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
+                        <TextBlock Text="Size display:" VerticalAlignment="Center"/>
+                        <Border Background="#14272D" BorderBrush="#304B52" BorderThickness="1" CornerRadius="10" Padding="2">
+                            <StackPanel Orientation="Horizontal" Spacing="2">
+                                <Button x:Name="LogicalButton" Content="Logical" Style="{StaticResource ForestScanButton}" MinHeight="30" Padding="16,4" Click="Logical_Click"/>
+                                <Button x:Name="AllocatedButton" Content="Allocated" Style="{StaticResource ForestQuietButton}" MinHeight="30" Padding="16,4" Click="Allocated_Click"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+                <Border Grid.Row="1" BorderBrush="{StaticResource ForestStroke}" BorderThickness="0,0,0,1" Padding="14,0,14,0">
+                    <Grid Height="36" ColumnSpacing="10">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="3*"/><ColumnDefinition Width="0.6*"/><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="1.9*"/><ColumnDefinition Width="1*"/><ColumnDefinition Width="1.9*"/></Grid.ColumnDefinitions>
+                        <TextBlock Text="Name" VerticalAlignment="Center" Margin="14,0,0,0"/>
+                        <TextBlock Grid.Column="1" Text="Risk" VerticalAlignment="Center" ToolTipService.ToolTip="Delete-risk warnings: red — can break Windows; amber — may break an application. A dash means no known warning, not safe to delete."/>
+                        <Button Grid.Column="2" Style="{StaticResource ForestQuietButton}" HorizontalAlignment="Stretch" Click="SortSize_Click" AutomationProperties.Name="Sort by size"><StackPanel Orientation="Horizontal" Spacing="14"><TextBlock Text="Size"/><FontIcon x:Name="SortGlyph" Glyph="&#xE70D;" FontSize="10"/></StackPanel></Button>
+                        <TextBlock Grid.Column="3" Text="Allocated" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="4" Text="% of Parent" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="5" Text="Items" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="6" Text="Last Modified" VerticalAlignment="Center"/>
+                    </Grid>
+                </Border>
+                <Grid Grid.Row="2">
+                    <ListView x:Name="TreeList" SelectionMode="Single" KeyDown="TreeList_KeyDown" DoubleTapped="TreeList_DoubleTapped"
+                              AutomationProperties.Name="Scanned folder tree" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Padding="0">
+                        <ListView.ItemsPanel><ItemsPanelTemplate><ItemsStackPanel/></ItemsPanelTemplate></ListView.ItemsPanel>
+                        <ListView.ItemContainerStyle><Style TargetType="ListViewItem"><Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Padding" Value="0"/><Setter Property="Margin" Value="0"/><Setter Property="MinHeight" Value="32"/><Setter Property="CornerRadius" Value="0"/></Style></ListView.ItemContainerStyle>
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="local:ExplorerRowViewModel">
+                                <Border Background="{x:Bind RowBackground, Mode=OneWay}" Padding="14,0" ToolTipService.ToolTip="{x:Bind ToolTip, Mode=OneWay}">
+                                    <Grid Height="32" ColumnSpacing="10">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="3*"/><ColumnDefinition Width="0.6*"/><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="1.9*"/><ColumnDefinition Width="1*"/><ColumnDefinition Width="1.9*"/></Grid.ColumnDefinitions>
+                                        <Grid Margin="{x:Bind Indent, Mode=OneWay}" ColumnSpacing="8">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="22"/><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                            <Button Style="{StaticResource ForestQuietButton}" Padding="2" Width="22" MinHeight="28" Click="Expand_Click" Visibility="{x:Bind ExpanderVisibility, Mode=OneWay}" AutomationProperties.Name="{x:Bind ExpandLabel, Mode=OneWay}"><FontIcon FontSize="11" Glyph="{x:Bind Expander, Mode=OneWay}"/></Button>
+                                            <FontIcon Grid.Column="1" FontSize="18" Glyph="{x:Bind KindGlyph, Mode=OneWay}" Foreground="{x:Bind KindBrush, Mode=OneWay}"/>
+                                            <TextBlock Grid.Column="2" Text="{x:Bind Row.Name, Mode=OneWay}" FontSize="15" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                        </Grid>
+                                        <FontIcon Grid.Column="1" Glyph="{x:Bind RiskGlyph, Mode=OneWay}" Foreground="{x:Bind RiskBrush, Mode=OneWay}"
+                                                  FontSize="17" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="8,0,0,0"
+                                                  ToolTipService.ToolTip="{x:Bind RiskToolTip, Mode=OneWay}"
+                                                  AutomationProperties.Name="{x:Bind RiskToolTip, Mode=OneWay}"/>
+                                        <TextBlock Grid.Column="2" Text="{x:Bind Row.SizeDisplayText, Mode=OneWay}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="8,0,0,0"/>
+                                        <TextBlock Grid.Column="3" Text="{x:Bind Row.AllocatedText, Mode=OneWay}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                        <Grid Grid.Column="4" ColumnSpacing="8" VerticalAlignment="Center"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><Grid Height="7" VerticalAlignment="Center"><Border Background="#2B3F45" CornerRadius="4"/><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="{x:Bind PercentWidth, Mode=OneWay}"/><ColumnDefinition Width="{x:Bind RemainingWidth, Mode=OneWay}"/></Grid.ColumnDefinitions><Border Background="{StaticResource ForestLimeFill}" CornerRadius="4"/></Grid></Grid><TextBlock Grid.Column="1" Text="{x:Bind Row.PercentText, Mode=OneWay}" FontSize="14" HorizontalAlignment="Right"/></Grid>
+                                        <TextBlock Grid.Column="5" Text="{x:Bind Row.ItemsText, Mode=OneWay}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Grid.Column="6" Text="{x:Bind Row.LastModifiedText, Mode=OneWay}" FontSize="14" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                    <StackPanel x:Name="EmptyPanel" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14" IsHitTestVisible="False">
+                        <FontIcon Glyph="&#xEDA2;" FontSize="38" Foreground="#568379"/>
+                        <TextBlock x:Name="EmptyText" Text="Choose a folder or drive to explore its disk usage." MaxWidth="460" TextAlignment="Center" TextWrapping="Wrap" Foreground="{StaticResource ForestMuted}"/>
+                    </StackPanel>
+                </Grid>
+                <Border Grid.Row="3" BorderBrush="{StaticResource ForestSubtleStroke}" BorderThickness="0,1,0,0" Padding="14,6">
+                    <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <StackPanel Spacing="3" VerticalAlignment="Center"><TextBlock x:Name="StatusText" Text="Choose a folder or drive to start" FontSize="12" Foreground="{StaticResource ForestMuted}" TextTrimming="CharacterEllipsis" AutomationProperties.LiveSetting="Polite"/><ProgressBar x:Name="ScanProgress" Visibility="Collapsed" IsIndeterminate="False" Height="2" Foreground="{StaticResource ForestAccent}"/></StackPanel>
+                        <TextBlock x:Name="PageText" Grid.Column="1" Text="0 results" FontSize="12" VerticalAlignment="Center" Foreground="{StaticResource ForestMuted}"/>
+                        <Button x:Name="PreviousButton" Grid.Column="2" Style="{StaticResource ForestQuietButton}" Content="Previous" IsEnabled="False" Click="Previous_Click"/>
+                        <Button x:Name="NextButton" Grid.Column="3" Style="{StaticResource ForestQuietButton}" Content="Next" IsEnabled="False" Click="Next_Click"/>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>
+

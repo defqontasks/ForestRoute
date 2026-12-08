@@ -1,0 +1,118 @@
+<Page x:Class="ForestRoute.Views.ComparePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:chrome="using:ForestRoute.Controls"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:models="using:ForestRoute.Core.Comparison">
+    <Grid RowSpacing="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <chrome:SectionHeader SectionKey="compare" Heading="Compare" Subtitle="See what was added, removed or grew between two scans.">
+            <chrome:SectionHeader.Actions>
+                <Button Content="Go to Disk Usage" HorizontalAlignment="Right" VerticalAlignment="Center"
+                    Style="{StaticResource ForestScanButton}" Click="DiskUsage_Click"/>
+            </chrome:SectionHeader.Actions>
+        </chrome:SectionHeader>
+        <Grid Grid.Row="1" ColumnSpacing="14">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <Border Background="{StaticResource ForestSurface}" BorderBrush="{StaticResource ForestStroke}"
+                    BorderThickness="1" CornerRadius="{StaticResource ForestCardRadius}" Padding="16">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Before" FontSize="20" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="BeforeRoot" Text="No snapshot selected" TextTrimming="CharacterEllipsis" Foreground="{StaticResource ForestAccent}"/>
+                    <TextBlock x:Name="BeforeDetails" Text="Load a saved snapshot or use a completed scan." FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource ForestMuted}"/>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="BeforeCurrent" Content="Use current" Tag="Before" Click="Current_Click" AutomationProperties.Name="Use current scan as before"/>
+                        <Button x:Name="BeforeLoad" Content="Load snapshot" Tag="Before" Click="Load_Click" AutomationProperties.Name="Load before snapshot"/>
+                        <Button x:Name="BeforeSave" Content="Save snapshot" Tag="Before" Click="Save_Click" AutomationProperties.Name="Save before snapshot"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Background="{StaticResource ForestSurface}" BorderBrush="{StaticResource ForestStroke}"
+                    BorderThickness="1" CornerRadius="{StaticResource ForestCardRadius}" Padding="16">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="After" FontSize="20" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="AfterRoot" Text="No snapshot selected" TextTrimming="CharacterEllipsis" Foreground="{StaticResource ForestAccent}"/>
+                    <TextBlock x:Name="AfterDetails" Text="Load a saved snapshot or use a completed scan." FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource ForestMuted}"/>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="AfterCurrent" Content="Use current" Tag="After" Click="Current_Click" AutomationProperties.Name="Use current scan as after"/>
+                        <Button x:Name="AfterLoad" Content="Load snapshot" Tag="After" Click="Load_Click" AutomationProperties.Name="Load after snapshot"/>
+                        <Button x:Name="AfterSave" Content="Save snapshot" Tag="After" Click="Save_Click" AutomationProperties.Name="Save after snapshot"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+        <Grid Grid.Row="2" ColumnSpacing="16">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <ComboBox x:Name="ChangeFilter" SelectedIndex="0" HorizontalAlignment="Stretch" SelectionChanged="Filter_Changed" AutomationProperties.Name="Comparison change filter">
+                <ComboBoxItem Content="All changes"/><ComboBoxItem Content="Added"/><ComboBoxItem Content="Removed"/><ComboBoxItem Content="Grown"/>
+            </ComboBox>
+            <TextBlock x:Name="Summary" Grid.Column="1" Text="Choose a before and after snapshot." VerticalAlignment="Center" TextWrapping="Wrap"/>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+                <Button x:Name="ExportButton" Content="Export &#xE70D;" IsEnabled="False" AutomationProperties.Name="Export comparison"/>
+                <Button x:Name="SwapButton" Content="Swap scans" Click="Swap_Click"/>
+            </StackPanel>
+        </Grid>
+        <Border Grid.Row="3" Background="{StaticResource ForestSurface}" BorderBrush="{StaticResource ForestStroke}"
+                BorderThickness="1" CornerRadius="{StaticResource ForestCardRadius}">
+            <Grid>
+                <Grid.RowDefinitions><RowDefinition Height="42"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                <Border BorderBrush="{StaticResource ForestStroke}" BorderThickness="0,0,0,1" Padding="16,0,30,0">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="60"/><ColumnDefinition Width="82"/><ColumnDefinition Width="100"/><ColumnDefinition Width="100"/><ColumnDefinition Width="100"/></Grid.ColumnDefinitions>
+                        <TextBlock Text="Path within scan" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="1" Text="Type" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="2" Text="Change" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="3" Text="Before" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="4" Text="After" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="5" Text="Difference" VerticalAlignment="Center"/>
+                    </Grid>
+                </Border>
+                <ListView x:Name="ChangesList" Grid.Row="1" SelectionMode="Single" SelectionChanged="Row_Changed"
+                          Padding="0" IsSwipeEnabled="False" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                          AutomationProperties.Name="Scan comparison results">
+                    <ListView.ItemsPanel><ItemsPanelTemplate><ItemsStackPanel/></ItemsPanelTemplate></ListView.ItemsPanel>
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            <Setter Property="Padding" Value="16,0"/><Setter Property="MinHeight" Value="42"/><Setter Property="CornerRadius" Value="0"/>
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="models:ScanChange">
+                            <Grid ColumnSpacing="12" Height="42" ToolTipService.ToolTip="{x:Bind PathText}">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="60"/><ColumnDefinition Width="82"/><ColumnDefinition Width="100"/><ColumnDefinition Width="100"/><ColumnDefinition Width="100"/></Grid.ColumnDefinitions>
+                                <TextBlock Text="{x:Bind PathText}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Foreground="{StaticResource ForestAccent}"/>
+                                <TextBlock Grid.Column="1" Text="{x:Bind TypeText}" VerticalAlignment="Center" Foreground="{StaticResource ForestMuted}"/>
+                                <TextBlock Grid.Column="2" Text="{x:Bind ChangeText}" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="3" Text="{x:Bind BeforeText}" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="4" Text="{x:Bind AfterText}" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="5" Text="{x:Bind DeltaText}" VerticalAlignment="Center"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+                <TextBlock x:Name="EmptyDescription" Grid.Row="1" Text="Nothing to compare yet. Scan a folder in Disk Usage or load a saved snapshot."
+                           HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Margin="24" MaxWidth="520"
+                           TextWrapping="Wrap" Foreground="{StaticResource ForestMuted}" IsHitTestVisible="False"/>
+            </Grid>
+        </Border>
+        <StackPanel Grid.Row="4" Spacing="8">
+            <Grid ColumnSpacing="10">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBlock x:Name="SelectedPath" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" FontSize="13" Foreground="{StaticResource ForestMuted}"/>
+                <TextBlock x:Name="PageCount" Grid.Column="1" Text="0 changes" VerticalAlignment="Center" FontSize="13"/>
+                <Button x:Name="PreviousButton" Grid.Column="2" Content="Previous" Click="Previous_Click"/>
+                <Button x:Name="NextButton" Grid.Column="3" Content="Next" Click="Next_Click"/>
+            </Grid>
+            <TextBlock Text="Logical sizes count each file name, including hard links. Folders include descendants; do not add folder and file rows together. Unchanged and smaller items are omitted."
+                       FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource ForestMuted}"/>
+        </StackPanel>
+        <StackPanel Grid.Row="5" Spacing="6">
+            <ProgressBar x:Name="BusyProgress" Visibility="Collapsed" IsIndeterminate="True" Height="2" Foreground="{StaticResource ForestAccent}"/>
+            <TextBlock x:Name="StatusText" TextWrapping="Wrap" FontSize="13" Foreground="{StaticResource ForestMuted}" AutomationProperties.LiveSetting="Polite"/>
+            <InfoBar x:Name="Notice" IsOpen="False" Severity="Warning"/>
+        </StackPanel>
+    </Grid>
+</Page>

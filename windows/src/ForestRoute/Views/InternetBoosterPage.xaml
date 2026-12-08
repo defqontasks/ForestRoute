@@ -1,0 +1,196 @@
+<Page x:Class="ForestRoute.Views.InternetBoosterPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:chrome="using:ForestRoute.Controls">
+    <Page.Resources>
+        <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#7CFC4C"/>
+        <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#A4FF7C"/>
+        <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#5BD435"/>
+        <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="#092516"/>
+        <Style x:Key="NetworkCard" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource ForestSurface}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource ForestStroke}"/>
+            <Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Padding" Value="18"/>
+        </Style>
+        <Style x:Key="NetworkTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="18"/><Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <Style x:Key="NetworkCaption" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource ForestMuted}"/>
+            <Setter Property="FontSize" Value="13"/><Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+    </Page.Resources>
+    <Grid RowSpacing="18">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <chrome:SectionHeader x:Name="Header" SectionKey="internet-booster" Heading="Internet Booster"
+                              Subtitle="Local network settings, explained without performance claims."/>
+        <ScrollViewer x:Name="ContentScroll" Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="16" Padding="0,0,2,4">
+                <Border x:Name="NetworkHero" Style="{StaticResource NetworkCard}" MinHeight="154" Padding="22,24">
+                    <Grid>
+                        <Canvas Width="280" Height="130" HorizontalAlignment="Right" Opacity="0.24" IsHitTestVisible="False">
+                            <Ellipse Width="230" Height="230" Stroke="#69C8D2" StrokeThickness="1" Canvas.Left="25" Canvas.Top="-50"/>
+                            <Ellipse Width="160" Height="160" Stroke="#69C8D2" StrokeThickness="1" Canvas.Left="60" Canvas.Top="-15"/>
+                            <Ellipse Width="90" Height="90" Stroke="#69C8D2" StrokeThickness="1" Canvas.Left="95" Canvas.Top="20"/>
+                            <Path Data="M 0,130 L 70,0 L 140,65 L 250,15 M 70,125 L 140,65 L 270,125" Stroke="#69C8D2" StrokeThickness="1"/>
+                            <Ellipse Width="9" Height="9" Fill="#A2E8EC" Canvas.Left="136" Canvas.Top="61"/>
+                        </Canvas>
+                        <Grid ColumnSpacing="22">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="70"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <Border Width="70" Height="70" CornerRadius="20" Background="#1B4045" VerticalAlignment="Center">
+                                <FontIcon Glyph="&#xE701;" FontSize="35" Foreground="#9FE3E8"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" Spacing="7" VerticalAlignment="Center">
+                                <TextBlock Text="NETWORK CONFIGURATION" CharacterSpacing="140" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource ForestMuted}"/>
+                                <TextBlock Text="Local network settings" FontSize="26" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                <TextBlock Text="Inspect your current DNS configuration without contacting an external service." Style="{StaticResource NetworkCaption}"/>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Border>
+                <Grid ColumnSpacing="12" RowSpacing="10">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <ComboBox x:Name="AdapterPicker" DisplayMemberPath="DisplayName" MinWidth="180" MaxWidth="340" HorizontalAlignment="Left"
+                              PlaceholderText="No network adapters" SelectionChanged="Adapter_Changed" AutomationProperties.Name="Network adapter"/>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
+                        <ProgressRing x:Name="LoadingRing" Width="24" Height="24" IsActive="False" Visibility="Collapsed"/>
+                        <Button x:Name="RefreshButton" Content="Refresh" Style="{StaticResource ForestButton}" Click="Refresh_Click"/>
+                        <Button x:Name="RevertButton" Content="Revert Last Change…" IsEnabled="False" Style="{StaticResource ForestButton}" Click="Revert_Click"/>
+                    </StackPanel>
+                </Grid>
+                <InfoBar x:Name="ResultBar" IsOpen="False" IsClosable="True"/>
+                <TextBlock x:Name="AdapterDetails" Style="{StaticResource NetworkCaption}"/>
+                <StackPanel x:Name="BasicPanel" Spacing="16">
+                    <Border Style="{StaticResource NetworkCard}">
+                        <StackPanel Spacing="16">
+                            <TextBlock Text="DNS servers" Style="{StaticResource NetworkTitle}"/>
+                            <TextBlock Text="Currently configured for the selected network adapter." Style="{StaticResource NetworkCaption}"/>
+                            <Border Background="#10282B" BorderBrush="{StaticResource ForestStroke}" BorderThickness="1" CornerRadius="10" Padding="20">
+                                <Grid ColumnSpacing="18">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <Border Width="42" Height="42" Background="#1D3C3F" CornerRadius="11" VerticalAlignment="Center">
+                                        <FontIcon Glyph="&#xE968;" FontSize="23" Foreground="#87DDE6"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Spacing="6">
+                                        <TextBlock Text="DNS server addresses" Style="{StaticResource NetworkCaption}"/>
+                                        <TextBlock x:Name="BasicDns" Text="Not available" FontSize="24" FontWeight="SemiBold" TextWrapping="Wrap" IsTextSelectionEnabled="True"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                            <TextBlock Text="Read-only in Basic view. Use Advanced to edit DNS settings." Style="{StaticResource NetworkCaption}"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource NetworkCard}">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="DNS cache" Style="{StaticResource NetworkTitle}"/>
+                            <Grid ColumnSpacing="20">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="Flush DNS Cache" FontWeight="SemiBold"/>
+                                    <TextBlock Text="Clear cached name lookups using Windows ipconfig /flushdns. DNS servers are unchanged. Cleared entries cannot be restored. Administrator rights are required." Style="{StaticResource NetworkCaption}"/>
+                                </StackPanel>
+                                <Button x:Name="BasicFlushButton" Grid.Column="1" Content="Flush DNS Cache…" Style="{StaticResource ForestScanButton}" VerticalAlignment="Center" Click="Flush_Click"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+                <Grid x:Name="AdvancedPanel" ColumnSpacing="16" RowSpacing="16" Visibility="Collapsed">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <StackPanel x:Name="LeftColumn" Spacing="14">
+                        <Border Style="{StaticResource NetworkCard}">
+                            <StackPanel Spacing="12">
+                                <TextBlock Text="DNS servers" Style="{StaticResource NetworkTitle}"/>
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <TextBox x:Name="DnsInput" AutomationProperties.Name="DNS servers, comma-separated" PlaceholderText="Use the network's DNS"/>
+                                    <Button x:Name="SetDnsButton" Grid.Column="1" Content="Set DNS…" Style="{StaticResource ForestScanButton}" Click="Dns_Click"/>
+                                </Grid>
+                                <TextBlock Text="Comma-separated IPv4 / IPv6 addresses. Empty means use the network's DNS. A family with no addresses uses automatic DNS." Style="{StaticResource NetworkCaption}"/>
+                                <TextBlock x:Name="DnsMode" Style="{StaticResource NetworkCaption}"/>
+                                <Button x:Name="AdvancedFlushButton" Content="Flush DNS Cache…" Style="{StaticResource ForestButton}" Click="Flush_Click"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource NetworkCard}">
+                            <StackPanel Spacing="12">
+                                <TextBlock Text="Proxy settings" Style="{StaticResource NetworkTitle}"/>
+                                <TextBlock Text="Windows per-user LAN proxy (WinINet). Not WinHTTP or app-specific proxies." Style="{StaticResource NetworkCaption}"/>
+                                <Grid x:Name="ProxyEditorPanel" ColumnSpacing="9" RowSpacing="10">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="55"/><ColumnDefinition Width="48"/><ColumnDefinition Width="*"/><ColumnDefinition Width="70"/></Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                    <TextBlock Text="Protocol" Style="{StaticResource NetworkCaption}"/><TextBlock Grid.Column="1" Text="On" Style="{StaticResource NetworkCaption}"/>
+                                    <TextBlock Grid.Column="2" Text="Server" Style="{StaticResource NetworkCaption}"/><TextBlock Grid.Column="3" Text="Port" Style="{StaticResource NetworkCaption}"/>
+                                    <TextBlock Grid.Row="1" Text="HTTP" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                    <ToggleSwitch x:Name="HttpEnabled" Grid.Row="1" Grid.Column="1" MinWidth="0" Width="42" OffContent="" OnContent="" AutomationProperties.Name="Enable HTTP proxy"/>
+                                    <TextBox x:Name="HttpServer" Grid.Row="1" Grid.Column="2" PlaceholderText="—" AutomationProperties.Name="HTTP proxy server"/>
+                                    <TextBox x:Name="HttpPort" Grid.Row="1" Grid.Column="3" PlaceholderText="—" AutomationProperties.Name="HTTP proxy port"/>
+                                    <TextBlock Grid.Row="2" Text="HTTPS" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                    <ToggleSwitch x:Name="HttpsEnabled" Grid.Row="2" Grid.Column="1" MinWidth="0" Width="42" OffContent="" OnContent="" AutomationProperties.Name="Enable HTTPS proxy"/>
+                                    <TextBox x:Name="HttpsServer" Grid.Row="2" Grid.Column="2" PlaceholderText="—" AutomationProperties.Name="HTTPS proxy server"/>
+                                    <TextBox x:Name="HttpsPort" Grid.Row="2" Grid.Column="3" PlaceholderText="—" AutomationProperties.Name="HTTPS proxy port"/>
+                                </Grid>
+                                <TextBlock Text="Automatic proxy · read-only" Style="{StaticResource NetworkCaption}"/>
+                                <TextBlock x:Name="AutomaticProxy" TextWrapping="Wrap" IsTextSelectionEnabled="True"/>
+                                <Border Height="1" Background="{StaticResource ForestStroke}"/>
+                                <TextBlock Text="Bypass list · read-only" Style="{StaticResource NetworkCaption}"/>
+                                <TextBlock x:Name="BypassList" TextWrapping="Wrap" IsTextSelectionEnabled="True"/>
+                                <TextBlock x:Name="ProxyNote" Style="{StaticResource NetworkCaption}"/>
+                                <Button x:Name="SetProxyButton" Content="Set Proxies…" Style="{StaticResource ForestScanButton}" HorizontalAlignment="Right" Click="Proxy_Click"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                    <StackPanel x:Name="RightColumn" Grid.Column="1" Spacing="14">
+                        <Border Style="{StaticResource NetworkCard}">
+                            <StackPanel Spacing="12">
+                                <TextBlock Text="Adapter power-saving" Style="{StaticResource NetworkTitle}"/>
+                                <TextBlock Text="Allow the computer to turn off this device to save power" TextWrapping="Wrap" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="PowerState" Style="{StaticResource NetworkCaption}"/>
+                                <ToggleSwitch x:Name="PowerEnabled" OffContent="Disabled" OnContent="Enabled" AutomationProperties.Name="Allow adapter power-saving"/>
+                                <TextBlock Text="MSPower_DeviceEnable.Enable — the selected NIC's driver setting. Availability depends on the driver. Changing it may affect connectivity and battery use." Style="{StaticResource NetworkCaption}"/>
+                                <Button x:Name="SetPowerButton" Content="Set Adapter Power…" HorizontalAlignment="Right" Style="{StaticResource ForestScanButton}" Click="Power_Click"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource NetworkCard}">
+                            <StackPanel Spacing="12">
+                                <TextBlock Text="NetworkThrottlingIndex" Style="{StaticResource NetworkTitle}"/>
+                                <TextBlock x:Name="ThrottlingState" Style="{StaticResource NetworkCaption}"/>
+                                <TextBlock Text="HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile" Style="{StaticResource NetworkCaption}" IsTextSelectionEnabled="True"/>
+                                <TextBox x:Name="ThrottlingInput" PlaceholderText="Not configured" AutomationProperties.Name="NetworkThrottlingIndex DWORD value"/>
+                                <TextBlock Text="REG_DWORD: 1–70, or 0xFFFFFFFF to disable throttling. Empty removes the value. Effect depends on Windows; a Windows restart is required. No performance improvement is promised." Style="{StaticResource NetworkCaption}"/>
+                                <Button x:Name="SetThrottlingButton" Content="Set NetworkThrottlingIndex…" HorizontalAlignment="Right" Style="{StaticResource ForestScanButton}" Click="Throttling_Click"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource NetworkCard}">
+                            <StackPanel Spacing="12">
+                                <TextBlock Text="Optional latency test" Style="{StaticResource NetworkTitle}"/>
+                                <ToggleSwitch x:Name="TestEnabled" Header="Enable test" OffContent="Off" OnContent="On" Toggled="Test_Toggled"/>
+                                <Grid ColumnSpacing="10">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <TextBox x:Name="TestHost" PlaceholderText="Host or IP address" IsEnabled="False" AutomationProperties.Name="Latency test host"/>
+                                    <Button x:Name="TestButton" Grid.Column="1" Content="Test" IsEnabled="False" Style="{StaticResource ForestButton}" Click="Test_Click"/>
+                                </Grid>
+                                <TextBlock Text="Off by default. Only pressing Test sends three pings to the host you enter. A host name also requires a DNS lookup. No background tests." Style="{StaticResource NetworkCaption}"/>
+                                <TextBlock x:Name="TestResults" TextWrapping="Wrap" IsTextSelectionEnabled="True"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource NetworkCard}" Padding="14">
+                            <TextBlock x:Name="UndoNote" Text="No previous change saved." Style="{StaticResource NetworkCaption}"/>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+                <Border x:Name="AdminPanel" Style="{StaticResource NetworkCard}" Padding="14">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="DNS, cache, adapter power and machine registry changes require administrator rights. Restart, then review and confirm the action again." Style="{StaticResource NetworkCaption}"/>
+                        <Button x:Name="AdminButton" Content="Restart as administrator…" Style="{StaticResource ForestButton}" Click="Admin_Click"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource NetworkCard}" Padding="16,12">
+                    <TextBlock Text="All settings stay on this PC. ForestRoute does not contact a network service unless you explicitly start a test. Every apply, flush or revert opens Confirm Network Change." Style="{StaticResource NetworkCaption}"/>
+                </Border>
+                <TextBlock x:Name="ReadIssues" Style="{StaticResource NetworkCaption}" IsTextSelectionEnabled="True"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

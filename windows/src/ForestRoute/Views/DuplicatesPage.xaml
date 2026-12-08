@@ -1,0 +1,99 @@
+<Page x:Class="ForestRoute.Views.DuplicatesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:chrome="using:ForestRoute.Controls"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:models="using:ForestRoute.Core.Duplicates">
+    <Grid RowSpacing="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <chrome:SectionHeader SectionKey="duplicates" Heading="Duplicates" Subtitle="Find matching content in your Disk Usage scan."/>
+        <Border Grid.Row="1" Background="{StaticResource ForestSurface}" BorderBrush="{StaticResource ForestStroke}"
+                BorderThickness="1" CornerRadius="{StaticResource ForestCardRadius}" Padding="20,16">
+            <Grid ColumnSpacing="20">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel Spacing="8">
+                    <TextBlock x:Name="ScanRoot" Text="No Disk Usage scan yet" FontSize="18" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Text="Files are compared by size, then SHA-256. Hard links are separate names for the same file."
+                               TextWrapping="Wrap" Foreground="{StaticResource ForestMuted}"/>
+                    <TextBlock Text="Junctions and cloud placeholders are skipped. Review each file before recycling it."
+                               TextWrapping="Wrap" Foreground="{StaticResource ForestMuted}" FontSize="13"/>
+                </StackPanel>
+                <Button Grid.Column="1" Content="Go to Disk Usage" VerticalAlignment="Center" Click="DiskUsage_Click"/>
+            </Grid>
+        </Border>
+        <Grid Grid.Row="2" ColumnSpacing="12">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <Button x:Name="FindButton" Content="Find duplicates" Style="{StaticResource ForestScanButton}" IsEnabled="False" Click="Find_Click"/>
+            <Button x:Name="CancelButton" Grid.Column="1" Content="Cancel" Visibility="Collapsed" Click="Cancel_Click"/>
+            <TextBlock x:Name="ResultCount" Grid.Column="2" Text="No results yet" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="{StaticResource ForestMuted}"/>
+        </Grid>
+        <Border Grid.Row="3" Background="{StaticResource ForestSurface}" BorderBrush="{StaticResource ForestStroke}"
+                BorderThickness="1" CornerRadius="{StaticResource ForestCardRadius}">
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="310"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <ComboBox x:Name="GroupKind" SelectedIndex="0" Margin="16" HorizontalAlignment="Stretch"
+                              AutomationProperties.Name="Duplicate group type" SelectionChanged="Kind_Changed">
+                        <ComboBoxItem Content="Duplicates"/><ComboBoxItem Content="Hard links"/>
+                    </ComboBox>
+                    <ListView x:Name="GroupsList" Grid.Row="1" SelectionChanged="Group_Changed" SelectionMode="Single"
+                              AutomationProperties.Name="Duplicate groups">
+                        <ListView.ItemContainerStyle><Style TargetType="ListViewItem"><Setter Property="HorizontalContentAlignment" Value="Stretch"/></Style></ListView.ItemContainerStyle>
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="models:DuplicateGroup">
+                                <StackPanel Spacing="5" Padding="4,8">
+                                    <TextBlock Text="{x:Bind Title}" Foreground="{StaticResource ForestAccent}"/>
+                                    <TextBlock Text="{x:Bind Detail}" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{StaticResource ForestMuted}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Grid>
+                <Border Grid.Column="1" BorderBrush="{StaticResource ForestStroke}" BorderThickness="1,0,0,0" Padding="16">
+                    <Grid RowSpacing="12">
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                        <TextBlock x:Name="GroupDescription" Text="Select a group to review its files." TextWrapping="Wrap" Foreground="{StaticResource ForestMuted}"/>
+                        <ListView x:Name="FilesList" Grid.Row="1" SelectionMode="Single" SelectionChanged="File_Changed"
+                                  AutomationProperties.Name="Files in selected duplicate group">
+                            <ListView.ItemContainerStyle><Style TargetType="ListViewItem"><Setter Property="HorizontalContentAlignment" Value="Stretch"/></Style></ListView.ItemContainerStyle>
+                            <ListView.ItemTemplate>
+                                <DataTemplate x:DataType="models:DuplicateFile">
+                                    <StackPanel Spacing="4" Padding="2,8" ToolTipService.ToolTip="{x:Bind Path}">
+                                        <TextBlock Text="{x:Bind Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{x:Bind Path}" TextTrimming="CharacterEllipsis" FontSize="12" Foreground="{StaticResource ForestAccent}"/>
+                                        <StackPanel Orientation="Horizontal" Spacing="12">
+                                            <TextBlock Text="{x:Bind SizeText}" FontSize="12"/>
+                                            <TextBlock Text="{x:Bind Detail}" FontSize="12" Foreground="{StaticResource ForestMuted}"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                        <TextBlock x:Name="SelectedPath" Grid.Row="2" TextWrapping="Wrap" MaxHeight="64" TextTrimming="CharacterEllipsis" FontSize="12" Foreground="{StaticResource ForestMuted}"/>
+                        <StackPanel Grid.Row="3" Spacing="8">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button x:Name="RevealButton" Content="Reveal in Disk Usage" IsEnabled="False" Click="Reveal_Click"/>
+                                <Button x:Name="LocationButton" Content="Open location" IsEnabled="False" Click="Location_Click"/>
+                            </StackPanel>
+                            <Button x:Name="RecycleButton" Content="Send to Recycle Bin…" IsEnabled="False" Click="Recycle_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <Border x:Name="EmptyState" Grid.ColumnSpan="2" Background="{StaticResource ForestSurface}" CornerRadius="{StaticResource ForestCardRadius}" Margin="1,68,1,1">
+                    <TextBlock x:Name="EmptyDescription" Text="Start a scan from Disk Usage, then return here to find duplicates."
+                               HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="520" Margin="24" TextWrapping="Wrap"
+                               TextAlignment="Center" Foreground="{StaticResource ForestMuted}"/>
+                </Border>
+            </Grid>
+        </Border>
+        <StackPanel Grid.Row="4" Spacing="8">
+            <ProgressBar x:Name="Progress" Visibility="Collapsed" Height="2" Foreground="{StaticResource ForestAccent}"/>
+            <TextBlock x:Name="StatusText" Text="No scan yet. Go to Disk Usage and choose Scan." TextWrapping="Wrap" FontSize="13"
+                       Foreground="{StaticResource ForestMuted}" AutomationProperties.LiveSetting="Polite"/>
+            <InfoBar x:Name="Notice" IsOpen="False" Severity="Warning"/>
+        </StackPanel>
+    </Grid>
+</Page>

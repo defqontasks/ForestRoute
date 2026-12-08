@@ -1,0 +1,23 @@
+<Project>
+  <!-- Unpackaged WinUI's MRT targets generate resources but omit them from publish.
+       Keep this packaging fix separate from application/XAML/scanner code.
+       https://github.com/microsoft/WindowsAppSDK/issues/6720 -->
+  <Target Name="PublishForestRouteXamlResources"
+          BeforeTargets="ComputeResolvedFilesToPublishList"
+          DependsOnTargets="$(GenerateProjectPriFile)"
+          Condition="'$(MSBuildProjectName)' == 'ForestRoute' and '$(WindowsPackageType)' == 'None'">
+    <Error Condition="!Exists('$(ProjectPriFullPath)')"
+           Text="The ForestRoute PRI resource index is missing; refusing an incomplete publish." />
+    <ItemGroup>
+      <ResolvedFileToPublish Include="$(ProjectPriFullPath)">
+        <RelativePath>$(ProjectPriFileName)</RelativePath>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      </ResolvedFileToPublish>
+      <_ForestRouteCompiledXaml Include="$(TargetDir)**\*.xbf" />
+      <ResolvedFileToPublish Include="@(_ForestRouteCompiledXaml)">
+        <RelativePath>%(_ForestRouteCompiledXaml.RecursiveDir)%(_ForestRouteCompiledXaml.Filename)%(_ForestRouteCompiledXaml.Extension)</RelativePath>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      </ResolvedFileToPublish>
+    </ItemGroup>
+  </Target>
+</Project>

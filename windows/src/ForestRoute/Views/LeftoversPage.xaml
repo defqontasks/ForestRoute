@@ -1,0 +1,79 @@
+<Page x:Class="ForestRoute.Views.LeftoversPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:chrome="using:ForestRoute.Controls"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:models="using:ForestRoute.Core.Leftovers">
+    <Grid RowSpacing="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <chrome:SectionHeader SectionKey="leftovers" Heading="Leftovers" Subtitle="Review possible traces of apps you no longer use."/>
+        <Border Grid.Row="1" Background="{StaticResource ForestSurface}" BorderBrush="{StaticResource ForestStroke}"
+                BorderThickness="1" CornerRadius="{StaticResource ForestCardRadius}" Padding="20,16">
+            <StackPanel Spacing="10">
+                <TextBlock Text="Possible remnants to review" FontSize="18" FontWeight="SemiBold"/>
+                <TextBlock Text="Missing uninstall entries do not prove an app is gone. Portable apps, Store apps and saved settings may still need these folders. This page only reviews folders; it does not delete anything."
+                           TextWrapping="Wrap" Foreground="{StaticResource ForestMuted}"/>
+                <TextBlock Text="Checks Program Files, Program Files (x86), ProgramData, roaming and local AppData, user programs, and both Start Menus. Recent, shared and ambiguous folders are omitted."
+                           TextWrapping="Wrap" Foreground="{StaticResource ForestMuted}" FontSize="13"/>
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Button x:Name="ScanButton" Content="Scan for leftovers" Style="{StaticResource ForestScanButton}" Click="Scan_Click"/>
+                    <Button x:Name="CancelButton" Content="Cancel" IsEnabled="False" Click="Cancel_Click"/>
+                    <ProgressRing x:Name="ScanProgress" IsActive="False" Width="26" Height="26" Visibility="Collapsed" AutomationProperties.Name="Scanning for leftovers"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        <Grid Grid.Row="2" ColumnSpacing="16">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="280"/></Grid.ColumnDefinitions>
+            <TextBlock x:Name="StatusText" Text="Ready to scan. No folders have been checked yet." VerticalAlignment="Center" TextWrapping="Wrap"
+                       Foreground="{StaticResource ForestMuted}" AutomationProperties.LiveSetting="Polite"/>
+            <TextBox x:Name="SearchBox" Grid.Column="1" IsEnabled="False" PlaceholderText="Filter by name or path" TextChanged="Search_Changed" AutomationProperties.Name="Filter leftovers"/>
+        </Grid>
+        <Border Grid.Row="3" Background="{StaticResource ForestCard}" BorderBrush="{StaticResource ForestStroke}"
+                BorderThickness="1" CornerRadius="{StaticResource ForestCardRadius}">
+            <Grid>
+                <ListView x:Name="ResultsList" SelectionMode="Single" SelectionChanged="Results_SelectionChanged"
+                          Padding="10" IsSwipeEnabled="False" AutomationProperties.Name="Possible leftover folders">
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            <Setter Property="Padding" Value="12"/>
+                            <Setter Property="Margin" Value="0,0,0,6"/>
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="models:LeftoverCandidate">
+                            <StackPanel Spacing="5">
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="{x:Bind Name}" FontSize="18" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Grid.Column="1" Text="{x:Bind Confidence}" Foreground="{StaticResource ForestAmber}"/>
+                                </Grid>
+                                <TextBlock Text="{x:Bind Path}" Foreground="{StaticResource ForestAccent}" TextWrapping="Wrap"/>
+                                <TextBlock Text="{x:Bind Reason}" Foreground="{StaticResource ForestMuted}" TextWrapping="Wrap" FontSize="13"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+                <StackPanel x:Name="EmptyState" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10" Margin="24" MaxWidth="560">
+                    <FontIcon Glyph="&#xE7B8;" FontSize="36" Foreground="{StaticResource ForestAccent}"/>
+                    <TextBlock x:Name="EmptyHeading" Text="Look for possible leftovers" FontSize="23" FontWeight="SemiBold" TextAlignment="Center"/>
+                    <TextBlock x:Name="EmptyDescription" Text="Start a scan to compare older residual folders with registered apps." TextAlignment="Center" TextWrapping="Wrap" Foreground="{StaticResource ForestMuted}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+        <StackPanel Grid.Row="4" Spacing="8">
+            <Border x:Name="SelectionDetails" Visibility="Collapsed" Background="{StaticResource ForestSurface}"
+                    BorderBrush="{StaticResource ForestStroke}" BorderThickness="1" CornerRadius="12" Padding="16">
+                <StackPanel Spacing="5">
+                    <TextBlock x:Name="SelectedPath" IsTextSelectionEnabled="True" TextWrapping="Wrap" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="RiskText" TextWrapping="Wrap" Foreground="{StaticResource ForestAmber}" FontSize="13"/>
+                </StackPanel>
+            </Border>
+            <Expander x:Name="WarningsPanel" Header="Scan coverage and skipped folders" Visibility="Collapsed" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                <ScrollViewer MaxHeight="140"><TextBlock x:Name="WarningsText" TextWrapping="Wrap" IsTextSelectionEnabled="True" FontSize="13"/></ScrollViewer>
+            </Expander>
+        </StackPanel>
+    </Grid>
+</Page>

@@ -1,0 +1,120 @@
+<Window x:Class="ForestRoute.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ForestRoute">
+    <Border Background="{StaticResource ForestBackground}" BorderBrush="{StaticResource ForestStroke}" BorderThickness="1" CornerRadius="12">
+        <Grid x:Name="Shell" RequestedTheme="Dark">
+            <Grid.RowDefinitions><RowDefinition Height="34"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="244"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <Border Grid.ColumnSpan="2" BorderBrush="{StaticResource ForestSubtleStroke}" BorderThickness="0,0,0,1">
+                <Grid x:Name="DragRegion" Background="Transparent" Margin="14,0,150,0">
+                    <TextBlock Text="ForestRoute" FontSize="11" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                </Grid>
+            </Border>
+            <Border Grid.Row="1" BorderBrush="{StaticResource ForestStroke}" BorderThickness="0,0,1,0" Background="{StaticResource ForestSidebar}">
+                <Grid>
+                    <Grid x:Name="ForestArtwork" Height="420" VerticalAlignment="Bottom" IsHitTestVisible="False">
+                        <Border CornerRadius="0,0,0,11">
+                            <Border.Background><ImageBrush ImageSource="ms-appx:///Assets/sidebar-forest.png" Stretch="UniformToFill" AlignmentX="Center" AlignmentY="Bottom"/></Border.Background>
+                        </Border>
+                        <Border>
+                            <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#FF091F23" Offset="0"/><GradientStop x:Name="ForestFadeMiddle" Color="#E0091F23" Offset="0.18"/>
+                                <GradientStop x:Name="ForestFadeEnd" Color="#40091F23" Offset="0.48"/><GradientStop Color="#00091F23" Offset="1"/>
+                            </LinearGradientBrush></Border.Background>
+                        </Border>
+                    </Grid>
+                    <Grid Margin="12,24,12,16">
+                        <Grid.RowDefinitions><RowDefinition Height="70"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                        <StackPanel Orientation="Horizontal" Spacing="10" Margin="8,0,0,0" VerticalAlignment="Top">
+                            <Image Source="ms-appx:///Assets/applogo.png" Width="34" Height="34" AutomationProperties.Name="ForestRoute logo"/>
+                            <TextBlock Text="ForestRoute" FontSize="22" FontWeight="Bold" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" HorizontalContentAlignment="Stretch">
+                            <StackPanel Spacing="4" AutomationProperties.Name="Main navigation">
+                                <!-- Expansion is a separate action, never a selected page. -->
+                                <Button x:Name="DiskCleanerHeader" Style="{StaticResource ForestSidebarButton}" Click="DiskCleaner_Click" KeyDown="DiskCleaner_KeyDown">
+                                    <StackPanel Orientation="Horizontal" Spacing="12"><FontIcon x:Name="DiskCleanerChevron" Glyph="&#xE70D;" FontSize="12" Width="16"/><TextBlock Text="Disk Cleaner" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource ForestMuted}"/></StackPanel>
+                                </Button>
+                                <StackPanel x:Name="DiskCleanerChildren" Margin="18,0,0,8" Spacing="2" AutomationProperties.Name="Disk Cleaner tools">
+                                    <Button x:Name="DiskNavigation" Tag="disk-usage" Style="{StaticResource ForestSidebarButton}" MinHeight="32" Padding="12,5"
+                                            Click="Navigate_Click" AutomationProperties.Name="Disk Usage">
+                                    <StackPanel Orientation="Horizontal" Spacing="12"><FontIcon Glyph="&#xEDA2;" FontSize="16"/><TextBlock Text="Disk Usage" FontSize="14" FontWeight="SemiBold"/></StackPanel>
+                                </Button>
+                                    <Button x:Name="LargestFilesNavigation" Tag="largest-files" Style="{StaticResource ForestSidebarButton}" MinHeight="32" Padding="12,5"
+                                            Click="Navigate_Click" AutomationProperties.Name="Largest Files">
+                                    <StackPanel Orientation="Horizontal" Spacing="12"><FontIcon Glyph="&#xE8A5;" FontSize="16"/><TextBlock Text="Largest Files" FontSize="14" FontWeight="SemiBold"/></StackPanel>
+                                </Button>
+                                    <Button x:Name="FileTypesNavigation" Tag="file-types" Style="{StaticResource ForestSidebarButton}" MinHeight="32" Padding="12,5"
+                                            Click="Navigate_Click" AutomationProperties.Name="File Types">
+                                    <StackPanel Orientation="Horizontal" Spacing="12"><FontIcon Glyph="&#xE8EC;" FontSize="16"/><TextBlock Text="File Types" FontSize="14" FontWeight="SemiBold"/></StackPanel>
+                                </Button>
+                                    <Button x:Name="VisualMapNavigation" Tag="visual-map" Style="{StaticResource ForestSidebarButton}" MinHeight="32" Padding="12,5"
+                                            Click="Navigate_Click" AutomationProperties.Name="Visual Map">
+                                    <StackPanel Orientation="Horizontal" Spacing="12"><FontIcon Glyph="&#xE80A;" FontSize="16"/><TextBlock Text="Visual Map" FontSize="14" FontWeight="SemiBold"/></StackPanel>
+                                </Button>
+                                    <Button x:Name="DuplicatesNavigation" Tag="duplicates" Style="{StaticResource ForestSidebarButton}" MinHeight="32" Padding="12,5"
+                                            Click="Navigate_Click" AutomationProperties.Name="Duplicates">
+                                    <StackPanel Orientation="Horizontal" Spacing="12"><FontIcon Glyph="&#xE8C8;" FontSize="16"/><TextBlock Text="Duplicates" FontSize="14" FontWeight="SemiBold"/></StackPanel>
+                                </Button>
+                                    <Button x:Name="OldFilesNavigation" Tag="old-files" Style="{StaticResource ForestSidebarButton}" MinHeight="32" Padding="12,5"
+                                            Click="Navigate_Click" AutomationProperties.Name="Old Files">
+                                    <StackPanel Orientation="Horizontal" Spacing="12"><FontIcon Glyph="&#xE823;" FontSize="16"/><TextBlock Text="Old Files" FontSize="14" FontWeight="SemiBold"/></StackPanel>
+                                </Button>
+                                    <Button x:Name="LeftoversNavigation" Tag="leftovers" Style="{StaticResource ForestSidebarButton}" MinHeight="32" Padding="12,5"
+                                            Click="Navigate_Click" AutomationProperties.Name="Leftovers">
+                                    <StackPanel Orientation="Horizontal" Spacing="12"><FontIcon Glyph="&#xE7B8;" FontSize="16"/><TextBlock Text="Leftovers" FontSize="14" FontWeight="SemiBold"/></StackPanel>
+                                </Button>
+                                    <Button x:Name="QuickCleanupsNavigation" Tag="quick-cleanups" Style="{StaticResource ForestSidebarButton}" MinHeight="32" Padding="12,5"
+                                            Click="Navigate_Click" AutomationProperties.Name="Quick Cleanups">
+                                    <StackPanel Orientation="Horizontal" Spacing="12"><FontIcon Glyph="&#xE945;" FontSize="16"/><TextBlock Text="Quick Cleanups" FontSize="14" FontWeight="SemiBold"/></StackPanel>
+                                </Button>
+                                    <Button x:Name="CompareNavigation" Tag="compare" Style="{StaticResource ForestSidebarButton}" MinHeight="32" Padding="12,5"
+                                            Click="Navigate_Click" AutomationProperties.Name="Compare">
+                                    <StackPanel Orientation="Horizontal" Spacing="12"><FontIcon Glyph="&#xE8AB;" FontSize="16"/><TextBlock Text="Compare" FontSize="14" FontWeight="SemiBold"/></StackPanel>
+                                </Button>
+                                </StackPanel>
+                                <Button x:Name="SystemHealthNavigation" Tag="system-health" Style="{StaticResource ForestSidebarButton}"
+                                            Click="Navigate_Click" AutomationProperties.Name="System Health">
+                                    <StackPanel Orientation="Horizontal" Spacing="12"><FontIcon Glyph="&#xE7F4;" FontSize="16"/><TextBlock Text="System Health" FontSize="15" FontWeight="SemiBold"/></StackPanel>
+                                </Button>
+                                <Button x:Name="StartupAppsNavigation" Tag="startup-apps" Style="{StaticResource ForestSidebarButton}"
+                                            Click="Navigate_Click" AutomationProperties.Name="Startup &amp; Apps">
+                                    <StackPanel Orientation="Horizontal" Spacing="12"><FontIcon Glyph="&#xE7E8;" FontSize="16"/><TextBlock Text="Startup &amp; Apps" FontSize="15" FontWeight="SemiBold"/></StackPanel>
+                                </Button>
+                                <Button x:Name="BatteryNavigation" Tag="battery" Style="{StaticResource ForestSidebarButton}"
+                                            Click="Navigate_Click" AutomationProperties.Name="Battery">
+                                    <StackPanel Orientation="Horizontal" Spacing="12"><FontIcon Glyph="&#xE850;" FontSize="16"/><TextBlock Text="Battery" FontSize="15" FontWeight="SemiBold"/></StackPanel>
+                                </Button>
+                                <Button x:Name="InternetBoosterNavigation" Tag="internet-booster" Style="{StaticResource ForestSidebarButton}"
+                                            Click="Navigate_Click" AutomationProperties.Name="Internet Booster">
+                                    <StackPanel Orientation="Horizontal" Spacing="12"><FontIcon Glyph="&#xE774;" FontSize="16"/><TextBlock Text="Internet Booster" FontSize="15" FontWeight="SemiBold"/></StackPanel>
+                                </Button>
+                                <Button x:Name="PrivacyNavigation" Tag="privacy" Style="{StaticResource ForestSidebarButton}"
+                                            Click="Navigate_Click" AutomationProperties.Name="Privacy">
+                                    <StackPanel Orientation="Horizontal" Spacing="12"><FontIcon Glyph="&#xE83D;" FontSize="16"/><TextBlock Text="Privacy" FontSize="15" FontWeight="SemiBold"/></StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Grid>
+                </Grid>
+            </Border>
+            <Grid Grid.Row="1" Grid.Column="1" Margin="28,26,28,22">
+                <ContentControl x:Name="DiskContent" Visibility="Collapsed" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+                <ContentControl x:Name="LargestFilesContent" Visibility="Collapsed" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+                <ContentControl x:Name="FileTypesContent" Visibility="Collapsed" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+                <ContentControl x:Name="VisualMapContent" Visibility="Collapsed" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+                <ContentControl x:Name="DuplicatesContent" Visibility="Collapsed" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+                <ContentControl x:Name="OldFilesContent" Visibility="Collapsed" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+                <ContentControl x:Name="LeftoversContent" Visibility="Collapsed" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+                <ContentControl x:Name="QuickCleanupsContent" Visibility="Collapsed" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+                <ContentControl x:Name="CompareContent" Visibility="Collapsed" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+                <ContentControl x:Name="SystemHealthContent" Visibility="Collapsed" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+                <ContentControl x:Name="StartupAppsContent" Visibility="Collapsed" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+                <ContentControl x:Name="BatteryContent" Visibility="Collapsed" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+                <ContentControl x:Name="InternetBoosterContent" Visibility="Collapsed" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+                <ContentControl x:Name="PrivacyContent" Visibility="Collapsed" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

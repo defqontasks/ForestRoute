@@ -1,0 +1,166 @@
+<Page x:Class="ForestRoute.Views.StartupAppsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:chrome="using:ForestRoute.Controls"
+      xmlns:local="using:ForestRoute.Views">
+    <Page.Resources>
+        <Style x:Key="AppsCard" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource ForestSurface}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource ForestStroke}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Padding" Value="18"/>
+        </Style>
+        <Style x:Key="AppsRow" TargetType="ListViewItem">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Padding" Value="0"/><Setter Property="MinHeight" Value="48"/>
+            <Setter Property="CornerRadius" Value="0"/>
+        </Style>
+    </Page.Resources>
+    <Grid RowSpacing="16">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <chrome:SectionHeader x:Name="Header" SectionKey="startup-apps" Heading="Startup &amp; Apps"
+            Subtitle="Startup items, services, and installed apps — on this PC only."/>
+        <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="16" Padding="0,0,2,4">
+                <Grid x:Name="AdvancedToolbar" ColumnSpacing="12">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <Border x:Name="Tabs" HorizontalAlignment="Left" BorderBrush="{StaticResource ForestStroke}" BorderThickness="1" Background="#142D31" CornerRadius="10" Padding="4" Visibility="Collapsed">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton x:Name="AppsTab" Content="Installed Applications" Style="{StaticResource ForestSegment}" GroupName="StartupAppsTabs" Checked="Tab_Changed"/>
+                            <RadioButton x:Name="StartupTab" Content="Startup Items" Style="{StaticResource ForestSegment}" GroupName="StartupAppsTabs" Checked="Tab_Changed"/>
+                            <RadioButton x:Name="ServicesTab" Content="Services" Style="{StaticResource ForestSegment}" GroupName="StartupAppsTabs" Checked="Tab_Changed"/>
+                        </StackPanel>
+                    </Border>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
+                        <ProgressRing x:Name="LoadingRing" Width="22" Height="22" IsActive="False" Visibility="Collapsed"/>
+                        <Button x:Name="RefreshButton" Click="Refresh_Click"><StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE72C;" FontSize="15"/><TextBlock Text="Refresh"/></StackPanel></Button>
+                    </StackPanel>
+                </Grid>
+                <InfoBar x:Name="Notice" IsOpen="False" IsClosable="True">
+                    <InfoBar.ActionButton><Button x:Name="AdminButton" Content="Restart as administrator…" Click="Admin_Click" Visibility="Collapsed"/></InfoBar.ActionButton>
+                </InfoBar>
+                <Border x:Name="LibraryHero" Style="{StaticResource AppsCard}" Padding="24" MinHeight="146">
+                    <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0.5"><GradientStop Color="#163638"/><GradientStop Color="#102628" Offset="0.6"/><GradientStop Color="#214C3D" Offset="1"/></LinearGradientBrush></Border.Background>
+                    <Grid ColumnSpacing="24">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="74"/><ColumnDefinition Width="*"/><ColumnDefinition Width="140"/></Grid.ColumnDefinitions>
+                        <Border Background="#204D40" CornerRadius="18" Height="74" VerticalAlignment="Center"><FontIcon Glyph="&#xE74C;" FontSize="35" Foreground="#B6F59A"/></Border>
+                        <StackPanel Grid.Column="1" Spacing="7" VerticalAlignment="Center">
+                            <TextBlock Text="APPLICATION LIBRARY" CharacterSpacing="130" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource ForestMuted}"/>
+                            <TextBlock x:Name="LibraryCount" Text="Reading installed applications…" FontSize="28" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                            <TextBlock Text="Browse apps registered on this PC, with their local details." Foreground="{StaticResource ForestMuted}" FontSize="13" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <Grid Grid.Column="2" Opacity="0.45" Rotation="-16" ColumnSpacing="10" RowSpacing="10" Margin="8">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                            <Border Background="#467C62" BorderBrush="#68997C" BorderThickness="1" CornerRadius="10"/>
+                            <Border Grid.Column="1" Background="#315D4B" BorderBrush="#68997C" BorderThickness="1" CornerRadius="10"/>
+                            <Border Grid.Row="1" Background="#315D4B" BorderBrush="#68997C" BorderThickness="1" CornerRadius="10"/>
+                            <Border Grid.Row="1" Grid.Column="1" Background="#467C62" BorderBrush="#68997C" BorderThickness="1" CornerRadius="10"/>
+                        </Grid>
+                    </Grid>
+                </Border>
+                <Grid x:Name="Summary" ColumnSpacing="14" Visibility="Collapsed">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    <Border Style="{StaticResource AppsCard}"><StackPanel Orientation="Horizontal" Spacing="14"><FontIcon Glyph="&#xE7E8;" Foreground="{StaticResource ForestAccent}" FontSize="24"/><StackPanel><TextBlock Text="Registered / enabled" Foreground="{StaticResource ForestMuted}" FontSize="12"/><TextBlock x:Name="EnabledCount" Text="—" FontSize="28" FontWeight="SemiBold"/></StackPanel></StackPanel></Border>
+                    <Border Grid.Column="1" Style="{StaticResource AppsCard}"><StackPanel Orientation="Horizontal" Spacing="14"><FontIcon Glyph="&#xE823;" Foreground="{StaticResource ForestMuted}" FontSize="24"/><StackPanel><TextBlock Text="Disabled" Foreground="{StaticResource ForestMuted}" FontSize="12"/><TextBlock x:Name="DisabledCount" Text="—" FontSize="28" FontWeight="SemiBold"/></StackPanel></StackPanel></Border>
+                    <Border Grid.Column="2" Style="{StaticResource AppsCard}"><StackPanel Orientation="Horizontal" Spacing="14"><FontIcon Glyph="&#xE946;" Foreground="{StaticResource ForestAmber}" FontSize="24"/><StackPanel><TextBlock Text="Unknown" Foreground="{StaticResource ForestMuted}" FontSize="12"/><TextBlock x:Name="UnknownCount" Text="—" FontSize="28" FontWeight="SemiBold"/></StackPanel></StackPanel></Border>
+                </Grid>
+                <Border x:Name="ApplicationsPanel" Style="{StaticResource AppsCard}">
+                    <StackPanel Spacing="13">
+                        <Grid><TextBlock Text="Installed Applications" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="12">
+                                <TextBlock x:Name="AppCount" Foreground="{StaticResource ForestMuted}" FontSize="13" VerticalAlignment="Center"/>
+                                <Button x:Name="BasicRefreshButton" Click="Refresh_Click" ToolTipService.ToolTip="Refresh installed applications" AutomationProperties.Name="Refresh installed applications" MinHeight="28" Padding="7"><FontIcon Glyph="&#xE72C;" FontSize="14"/></Button>
+                            </StackPanel>
+                        </Grid>
+                        <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="195"/></Grid.ColumnDefinitions>
+                            <TextBox x:Name="AppFilter" PlaceholderText="Filter installed applications…" TextChanged="AppFilter_Changed" AutomationProperties.Name="Filter installed applications"/>
+                            <ComboBox x:Name="AppSortBox" Grid.Column="1" HorizontalAlignment="Stretch" SelectionChanged="AppSort_Changed" AutomationProperties.Name="Sort installed applications">
+                                <x:String>Size: largest first</x:String><x:String>Size: smallest first</x:String><x:String>Name</x:String><x:String>Publisher</x:String>
+                            </ComboBox>
+                        </Grid>
+                        <Border BorderBrush="{StaticResource ForestStroke}" BorderThickness="1" CornerRadius="10">
+                            <Grid><Grid.RowDefinitions><RowDefinition Height="38"/><RowDefinition Height="360"/></Grid.RowDefinitions>
+                                <Grid Padding="12,0,26,0" ColumnSpacing="12" Background="#153034">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="95"/><ColumnDefinition Width="2*"/><ColumnDefinition Width="170"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="Name" VerticalAlignment="Center" Foreground="{StaticResource ForestMuted}" FontSize="12"/>
+                                    <TextBlock Grid.Column="1" Text="Size" VerticalAlignment="Center" Foreground="{StaticResource ForestMuted}" FontSize="12"/>
+                                    <TextBlock Grid.Column="2" Text="Install path" VerticalAlignment="Center" Foreground="{StaticResource ForestMuted}" FontSize="12"/>
+                                    <TextBlock Grid.Column="3" Text="Actions" VerticalAlignment="Center" Foreground="{StaticResource ForestMuted}" FontSize="12"/>
+                                </Grid>
+                                <ListView x:Name="AppsList" Grid.Row="1" SelectionMode="None" ItemContainerStyle="{StaticResource AppsRow}" IsSwipeEnabled="False" AutomationProperties.Name="Installed applications" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <ListView.ItemTemplate><DataTemplate x:DataType="local:InstalledAppRow">
+                                        <Grid Padding="12,7" ColumnSpacing="12" Background="{x:Bind Background}" BorderBrush="{StaticResource ForestSubtleStroke}" BorderThickness="0,0,0,1" MinHeight="54">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="95"/><ColumnDefinition Width="2*"/><ColumnDefinition Width="170"/></Grid.ColumnDefinitions>
+                                            <Grid ColumnSpacing="9"><Grid.ColumnDefinitions><ColumnDefinition Width="30"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                                <Border Height="30" CornerRadius="8" Background="#315D54" VerticalAlignment="Center"><TextBlock Text="{x:Bind Initials}" FontSize="11" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock Text="{x:Bind App.Name}" FontWeight="SemiBold" FontSize="13" TextTrimming="CharacterEllipsis" ToolTipService.ToolTip="{x:Bind Details}"/><TextBlock Text="{x:Bind App.Publisher}" Foreground="{StaticResource ForestMuted}" FontSize="11" TextTrimming="CharacterEllipsis"/></StackPanel>
+                                            </Grid>
+                                            <TextBlock Grid.Column="1" Text="{x:Bind App.SizeText}" FontSize="13" VerticalAlignment="Center"/>
+                                            <TextBlock Grid.Column="2" Text="{x:Bind App.PathText}" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource ForestMuted}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTipService.ToolTip="{x:Bind App.PathText}"/>
+                                            <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                                <Button Tag="{x:Bind App}" Click="Reveal_Click" IsEnabled="{x:Bind CanReveal}" Padding="9,5" MinHeight="30" ToolTipService.ToolTip="Open app folder" AutomationProperties.Name="{x:Bind RevealLabel}"><FontIcon Glyph="&#xE8A7;" FontSize="14"/></Button>
+                                                <Button Content="Uninstall…" Tag="{x:Bind App}" Click="Uninstall_Click" FontSize="12" Padding="9,5" MinHeight="30" AutomationProperties.Name="{x:Bind UninstallLabel}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </DataTemplate></ListView.ItemTemplate>
+                                </ListView>
+                                <TextBlock x:Name="AppsEmpty" Grid.Row="1" Text="Reading installed applications…" Foreground="{StaticResource ForestMuted}" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                            </Grid>
+                        </Border>
+                        <TextBlock Text="Sizes are installer estimates; missing size and path: Not available. Last used: Not available from uninstall registrations. This list excludes hidden components, updates, and apps without an uninstall registration." FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource ForestMuted}"/>
+                    </StackPanel>
+                </Border>
+                <Border x:Name="StartupPanel" Style="{StaticResource AppsCard}" Visibility="Collapsed">
+                    <StackPanel Spacing="13">
+                        <Grid><TextBlock x:Name="StartupTitle" Text="Startup Items" FontSize="19" FontWeight="SemiBold"/><TextBlock x:Name="ItemCount" HorizontalAlignment="Right" Foreground="{StaticResource ForestMuted}" FontSize="13"/></Grid>
+                        <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="215"/></Grid.ColumnDefinitions>
+                            <TextBox x:Name="StartupFilter" PlaceholderText="Filter names or paths…" TextChanged="StartupFilter_Changed" AutomationProperties.Name="Filter startup items or services"/>
+                            <ComboBox x:Name="LocationFilter" Grid.Column="1" HorizontalAlignment="Stretch" SelectionChanged="Location_Changed" AutomationProperties.Name="Filter startup location"/>
+                        </Grid>
+                        <Border BorderBrush="{StaticResource ForestStroke}" BorderThickness="1" CornerRadius="10">
+                            <Grid><Grid.RowDefinitions><RowDefinition Height="38"/><RowDefinition Height="350"/></Grid.RowDefinitions>
+                                <Grid Padding="12,0,26,0" ColumnSpacing="12" Background="#153034">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="1.3*"/><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="135"/><ColumnDefinition Width="1.7*"/><ColumnDefinition Width="106"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="Name" VerticalAlignment="Center" FontSize="12" Foreground="{StaticResource ForestMuted}"/>
+                                    <TextBlock x:Name="LocationHeading" Grid.Column="1" Text="Location" VerticalAlignment="Center" FontSize="12" Foreground="{StaticResource ForestMuted}"/>
+                                    <TextBlock Grid.Column="2" Text="Status" VerticalAlignment="Center" FontSize="12" Foreground="{StaticResource ForestMuted}"/>
+                                    <TextBlock Grid.Column="3" Text="Path / command" VerticalAlignment="Center" FontSize="12" Foreground="{StaticResource ForestMuted}"/>
+                                    <TextBlock Grid.Column="4" Text="Action" VerticalAlignment="Center" FontSize="12" Foreground="{StaticResource ForestMuted}"/>
+                                </Grid>
+                                <ListView x:Name="StartupList" Grid.Row="1" SelectionMode="None" ItemContainerStyle="{StaticResource AppsRow}" IsSwipeEnabled="False" AutomationProperties.Name="Startup entries" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <ListView.ItemTemplate><DataTemplate x:DataType="local:StartupItemRow">
+                                        <Grid Padding="12,8" ColumnSpacing="12" MinHeight="48" Background="{x:Bind Background}" BorderBrush="{StaticResource ForestSubtleStroke}" BorderThickness="0,0,0,1">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="1.3*"/><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="135"/><ColumnDefinition Width="1.7*"/><ColumnDefinition Width="106"/></Grid.ColumnDefinitions>
+                                            <TextBlock Text="{x:Bind Item.Name}" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTipService.ToolTip="{x:Bind Item.Name}"/>
+                                            <TextBlock Grid.Column="1" Text="{x:Bind Item.Location}" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTipService.ToolTip="{x:Bind SourceDetail}"/>
+                                            <TextBlock Grid.Column="2" Text="{x:Bind Item.StatusText}" FontSize="12" Foreground="{x:Bind StatusBrush}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                                            <TextBlock Grid.Column="3" Text="{x:Bind Item.PathText}" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource ForestMuted}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTipService.ToolTip="{x:Bind Item.PathText}"/>
+                                            <Button Grid.Column="4" Content="{x:Bind ActionLabel}" Tag="{x:Bind Item}" IsEnabled="{x:Bind CanChange}" Click="Change_Click" MinHeight="30" Padding="9,5" FontSize="12" VerticalAlignment="Center" AutomationProperties.Name="{x:Bind ActionHelp}"/>
+                                        </Grid>
+                                    </DataTemplate></ListView.ItemTemplate>
+                                </ListView>
+                                <TextBlock x:Name="StartupEmpty" Grid.Row="1" Text="Reading startup items…" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource ForestMuted}" IsHitTestVisible="False"/>
+                            </Grid>
+                        </Border>
+                        <TextBlock x:Name="StartupCaption" FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource ForestMuted}"/>
+                    </StackPanel>
+                </Border>
+                <Border x:Name="AdminNote" Background="#302C1D" BorderBrush="#746136" BorderThickness="1" CornerRadius="10" Padding="16,12" Visibility="Collapsed">
+                    <TextBlock Text="Changes always ask for confirmation. Machine Run keys, common Startup items, services and some tasks require administrator rights. Protected entries may still be refused by Windows." Foreground="#EBC567" FontSize="12" TextWrapping="Wrap"/>
+                </Border>
+                <Border x:Name="LeftoversPanel" Style="{StaticResource AppsCard}">
+                    <Grid ColumnSpacing="16"><Grid.ColumnDefinitions><ColumnDefinition Width="32"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <FontIcon Glyph="&#xE81E;" Foreground="{StaticResource ForestAccent}" FontSize="22"/>
+                        <StackPanel Grid.Column="1" Spacing="3"><TextBlock Text="Looking for files left behind by apps?" FontWeight="SemiBold"/><TextBlock Text="Uninstall uses the app's official uninstaller. ForestRoute never deletes app files here." Foreground="{StaticResource ForestMuted}" FontSize="12" TextWrapping="Wrap"/></StackPanel>
+                        <Button Grid.Column="2" Content="Open Leftovers" Style="{StaticResource ForestScanButton}" Click="Leftovers_Click" VerticalAlignment="Center"/>
+                    </Grid>
+                </Border>
+                <Expander x:Name="ReadIssues" Header="Some local information could not be read" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Visibility="Collapsed">
+                    <TextBlock x:Name="IssueText" FontSize="12" TextWrapping="Wrap" IsTextSelectionEnabled="True" Foreground="{StaticResource ForestMuted}"/>
+                </Expander>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

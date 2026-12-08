@@ -1,0 +1,20 @@
+{
+  "Version": 1,
+  "Root": "C:\\fixture",
+  "CapturedAtUtc": "2026-11-30T10:00:00Z",
+  "SkipSystemDirectories": true,
+  "Exclusions": [],
+  "Entries": [
+    { "RelativePath": "", "IsDirectory": true, "LogicalBytes": 0, "ChildrenKnown": true },
+    { "RelativePath": "docs", "IsDirectory": true, "LogicalBytes": 0, "ChildrenKnown": true },
+    { "RelativePath": "docs\\grow.log", "IsDirectory": false, "LogicalBytes": 180, "ChildrenKnown": true },
+    { "RelativePath": "docs\\same.txt", "IsDirectory": false, "LogicalBytes": 50, "ChildrenKnown": true },
+    { "RelativePath": "docs\\shrink.bin", "IsDirectory": false, "LogicalBytes": 20, "ChildrenKnown": true },
+    { "RelativePath": "added", "IsDirectory": true, "LogicalBytes": 0, "ChildrenKnown": true },
+    { "RelativePath": "added\\new.bin", "IsDirectory": false, "LogicalBytes": 60, "ChildrenKnown": true },
+    { "RelativePath": "new-empty", "IsDirectory": true, "LogicalBytes": 0, "ChildrenKnown": true },
+    { "RelativePath": "swap", "IsDirectory": true, "LogicalBytes": 0, "ChildrenKnown": true },
+    { "RelativePath": "swap\\nested.txt", "IsDirectory": false, "LogicalBytes": 11, "ChildrenKnown": true },
+    { "RelativePath": "zero", "IsDirectory": false, "LogicalBytes": 0, "ChildrenKnown": true }
+  ]
+}

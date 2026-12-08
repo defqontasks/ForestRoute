@@ -1,0 +1,44 @@
+<ContentDialog x:Class="ForestRoute.Views.ExclusionsDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Scan exclusions" PrimaryButtonText="Save" CloseButtonText="Cancel"
+    PrimaryButtonStyle="{StaticResource ForestScanButton}" CloseButtonStyle="{StaticResource ForestButton}"
+    CornerRadius="{StaticResource ForestCardRadius}"
+    RequestedTheme="Dark" Background="{StaticResource ForestCard}" Foreground="{StaticResource ForestText}">
+    <ContentDialog.Resources>
+        <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="{StaticResource ForestAccentColor}"/>
+        <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#B5FF79"/>
+        <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#40D957"/>
+        <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="{StaticResource ForestBackgroundColor}"/>
+        <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver" Color="{StaticResource ForestBackgroundColor}"/>
+        <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPressed" Color="{StaticResource ForestBackgroundColor}"/>
+    </ContentDialog.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                  HorizontalContentAlignment="Stretch" MaxHeight="560">
+    <StackPanel Spacing="14" MaxWidth="440" Padding="0,0,12,0">
+        <ToggleSwitch x:Name="CloudMaster" Header="Exclude cloud storage from scans"
+                      Toggled="CloudMaster_Toggled" AutomationProperties.Name="Exclude cloud storage from scans"/>
+        <TextBlock Text="ForestRoute never downloads or hydrates cloud folders or online-only files, even when a cloud folder is included."
+                   TextWrapping="Wrap" Foreground="{StaticResource ForestMuted}"/>
+        <Expander Header="Advanced cloud exclusions" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+            <StackPanel Spacing="10">
+                <TextBlock Text="Exclude these providers' known user folders. Add a path rule below for a custom location."
+                           TextWrapping="Wrap" Foreground="{StaticResource ForestMuted}"/>
+                <ToggleSwitch x:Name="OneDriveSwitch" Header="OneDrive" Toggled="Provider_Toggled" AutomationProperties.Name="Exclude OneDrive"/>
+                <ToggleSwitch x:Name="ICloudSwitch" Header="iCloud" Toggled="Provider_Toggled" AutomationProperties.Name="Exclude iCloud"/>
+                <ToggleSwitch x:Name="DropboxSwitch" Header="Dropbox" Toggled="Provider_Toggled" AutomationProperties.Name="Exclude Dropbox"/>
+                <ToggleSwitch x:Name="GoogleDriveSwitch" Header="Google Drive" Toggled="Provider_Toggled" AutomationProperties.Name="Exclude Google Drive"/>
+            </StackPanel>
+        </Expander>
+        <TextBlock x:Name="CloudStatus" TextWrapping="Wrap" Foreground="{StaticResource ForestMuted}"/>
+        <TextBlock Text="One rule per line. A name or wildcard (such as *.tmp) matches at any depth. Paths may be absolute or relative to the scan root. Matching folders and their contents are omitted."
+                   TextWrapping="Wrap" Foreground="{StaticResource ForestMuted}"/>
+        <TextBox x:Name="RulesInput" AcceptsReturn="True" TextWrapping="NoWrap" Height="160"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                 AutomationProperties.Name="Exclusion rules" FontFamily="{StaticResource ForestFont}"/>
+        <Button Content="Restore defaults" Click="RestoreDefaults_Click" Style="{StaticResource ForestButton}"/>
+        <TextBlock Text="Online-only files never count toward local used space. Reparse points are never followed, and hard-link bytes are counted once. Changes apply to the next scan and invalidate its cache."
+                   TextWrapping="Wrap" Foreground="{StaticResource ForestMuted}"/>
+    </StackPanel>
+    </ScrollViewer>
+</ContentDialog>

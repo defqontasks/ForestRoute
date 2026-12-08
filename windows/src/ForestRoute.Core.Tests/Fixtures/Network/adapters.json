@@ -1,0 +1,29 @@
+{
+  "Adapters": [
+    {
+      "Id": "{12345678-1234-4321-1234-123456789abc}",
+      "Name": "Wi-Fi",
+      "Description": "Fixture wireless adapter",
+      "Status": "Up",
+      "DnsServers": ["192.168.1.1", "2001:db8::53"],
+      "Dns": {
+        "IPv4": {"Automatic": true, "Servers": []},
+        "IPv6": {"Automatic": false, "Servers": ["2001:db8::53"]}
+      },
+      "Power": {"InstanceName": "PCI\\FIXTURE_0", "Enabled": true}
+    },
+    {
+      "Id": "{12345678-1234-4321-1234-123456789def}",
+      "Name": "Ethernet",
+      "Description": "Fixture wired adapter",
+      "Status": "Down",
+      "DnsServers": [],
+      "Dns": null,
+      "Power": null
+    }
+  ],
+  "Proxy": {"Flags": 9, "Server": "", "Bypass": "*.local;<local>", "AutoConfigUrl": ""},
+  "ProxyEditable": true,
+  "Throttling": {"Value": 10},
+  "Issues": []
+}

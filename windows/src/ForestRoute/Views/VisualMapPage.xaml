@@ -1,0 +1,141 @@
+<Page x:Class="ForestRoute.Views.VisualMapPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:chrome="using:ForestRoute.Controls"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Page.Resources>
+        <Style x:Key="MapCellButton" TargetType="Button">
+            <Setter Property="Padding" Value="7,3"/>
+            <Setter Property="MinWidth" Value="0"/><Setter Property="MinHeight" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="VerticalContentAlignment" Value="Top"/>
+            <Setter Property="Foreground" Value="{StaticResource ForestText}"/>
+            <Setter Property="BorderBrush" Value="#639477"/>
+            <Setter Property="UseSystemFocusVisuals" Value="True"/>
+            <Setter Property="FocusVisualPrimaryBrush" Value="{StaticResource ForestAccent}"/>
+            <Setter Property="FocusVisualSecondaryBrush" Value="{StaticResource ForestBackground}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="PointerOver"><VisualState.Setters><Setter Target="Hover.Opacity" Value="0.18"/></VisualState.Setters></VisualState>
+                                    <VisualState x:Name="Pressed"><VisualState.Setters><Setter Target="Hover.Opacity" Value="0.3"/></VisualState.Setters></VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Rectangle Fill="{TemplateBinding Background}" Stroke="{TemplateBinding BorderBrush}" StrokeThickness="1" RadiusX="3" RadiusY="3"/>
+                            <Rectangle x:Name="Hover" Fill="{StaticResource ForestAccent}" Opacity="0" RadiusX="3" RadiusY="3"/>
+                            <ContentPresenter Padding="{TemplateBinding Padding}" Content="{TemplateBinding Content}"
+                                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="MapSegmentButton" TargetType="Button">
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="MinWidth" Value="0"/><Setter Property="MinHeight" Value="0"/>
+            <Setter Property="UseSystemFocusVisuals" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <!-- No rectangular background: only the filled path is a pointer target. -->
+                        <Grid>
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="PointerOver"><VisualState.Setters><Setter Target="Segment.Opacity" Value="0.75"/></VisualState.Setters></VisualState>
+                                    <VisualState x:Name="Pressed"><VisualState.Setters><Setter Target="Segment.Opacity" Value="0.55"/></VisualState.Setters></VisualState>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualState x:Name="Unfocused"/>
+                                    <VisualState x:Name="PointerFocused"/>
+                                    <VisualState x:Name="Focused"><VisualState.Setters>
+                                        <Setter Target="Segment.Stroke" Value="{StaticResource ForestAccent}"/>
+                                        <Setter Target="Segment.StrokeThickness" Value="3"/>
+                                    </VisualState.Setters></VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Path x:Name="Segment" Data="{TemplateBinding Content}" Fill="{TemplateBinding Background}"
+                                  Stroke="{StaticResource ForestBackground}" StrokeThickness="1"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+    <Grid RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <chrome:SectionHeader x:Name="Header" SectionKey="visual-map" Heading="Visual Map" Subtitle="Follow the space through your folders. Explore your scan by size."/>
+        <Border Grid.Row="1" Background="{StaticResource ForestSurface}" BorderBrush="{StaticResource ForestStroke}"
+                BorderThickness="1" CornerRadius="{StaticResource ForestCardRadius}" Padding="20,14">
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel Spacing="5">
+                    <TextBlock x:Name="ScanRoot" Text="No Disk Usage scan yet" FontSize="18" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock x:Name="TotalText" Text="Start a scan from Disk Usage to see your map here." Foreground="{StaticResource ForestAccent}"/>
+                    <TextBlock Text="Click a cell or ring segment to zoom. Use Back or a breadcrumb to return. Other items opens its folder in Disk Usage."
+                               FontSize="13" TextWrapping="Wrap" Foreground="{StaticResource ForestMuted}"/>
+                </StackPanel>
+                <Button Grid.Column="1" Content="Go to Disk Usage" VerticalAlignment="Center"
+                        Style="{StaticResource ForestScanButton}" Click="DiskUsage_Click"/>
+            </Grid>
+        </Border>
+        <StackPanel Grid.Row="2" Spacing="10">
+            <StackPanel x:Name="AdvancedOptions" Orientation="Horizontal" Spacing="12" Visibility="Collapsed">
+                <ComboBox x:Name="LayoutInput" Header="Layout" Width="150" SelectedIndex="0"
+                          SelectionChanged="Appearance_Changed" AutomationProperties.Name="Map layout">
+                    <ComboBoxItem Content="Treemap"/><ComboBoxItem Content="Sunburst"/>
+                </ComboBox>
+                <ComboBox x:Name="ColourInput" Header="Colour by" Width="175" SelectedIndex="0"
+                          SelectionChanged="Appearance_Changed" AutomationProperties.Name="Map colour by">
+                    <ComboBoxItem Content="File Category"/><ComboBoxItem Content="Depth"/>
+                </ComboBox>
+                <ComboBox x:Name="MetricInput" Header="Size measure" Width="170" SelectedIndex="0"
+                          SelectionChanged="Options_Changed" AutomationProperties.Name="Map size measure">
+                    <ComboBoxItem Content="Logical size"/><ComboBoxItem Content="Size on disk"/>
+                </ComboBox>
+                <ComboBox x:Name="DepthInput" Header="Folder depth" Width="130" SelectedIndex="2"
+                          SelectionChanged="Options_Changed" AutomationProperties.Name="Map folder depth">
+                    <ComboBoxItem Content="1 level"/><ComboBoxItem Content="2 levels"/><ComboBoxItem Content="3 levels"/>
+                </ComboBox>
+            </StackPanel>
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <Button x:Name="BackButton" Content="Back" IsEnabled="False" Style="{StaticResource ForestButton}" Click="Back_Click"/>
+                <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                    <StackPanel x:Name="Breadcrumbs" Orientation="Horizontal" Spacing="4"/>
+                </ScrollViewer>
+                <Button Grid.Column="2" Content="Select in Disk Usage" Style="{StaticResource ForestButton}"
+                        x:Name="RootButton" IsEnabled="False" Click="Root_Click"/>
+            </Grid>
+        </StackPanel>
+        <Border Grid.Row="3" Background="{StaticResource ForestCard}" BorderBrush="{StaticResource ForestStroke}"
+                BorderThickness="1" CornerRadius="12" Padding="10">
+            <Grid>
+                <Canvas x:Name="MapCanvas" Background="Transparent" SizeChanged="Map_SizeChanged"
+                        XYFocusKeyboardNavigation="Enabled" TabFocusNavigation="Local"
+                        PointerEntered="Map_PointerEntered" PointerExited="Map_PointerExited"/>
+                <TextBlock x:Name="EmptyText" Text="Start a scan in Disk Usage to see its visual map."
+                           TextAlignment="Center" TextWrapping="Wrap" MaxWidth="430"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource ForestMuted}"/>
+                <ProgressBar x:Name="ScanProgress" VerticalAlignment="Top" Visibility="Collapsed" IsHitTestVisible="False"/>
+            </Grid>
+        </Border>
+        <StackPanel Grid.Row="4" Spacing="5">
+            <StackPanel x:Name="Legend" Orientation="Horizontal" Spacing="12"/>
+            <TextBlock x:Name="CellDetail" Text="Tab moves between items; Enter or Space zooms."
+                       TextTrimming="CharacterEllipsis" Foreground="{StaticResource ForestAccent}"/>
+            <TextBlock Text="Small items are grouped. Zero-byte items have no area. Hard-linked bytes count once; unknown disk sizes are omitted (+ ?)."
+                       FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource ForestMuted}"/>
+            <TextBlock x:Name="StatusText" Text="No scan yet. Go to Disk Usage and choose Scan."
+                       FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource ForestMuted}"/>
+        </StackPanel>
+        <InfoBar Grid.Row="5" x:Name="Notice" IsOpen="False" Severity="Warning"/>
+    </Grid>
+</Page>

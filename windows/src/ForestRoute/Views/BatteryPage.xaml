@@ -1,0 +1,184 @@
+<Page x:Class="ForestRoute.Views.BatteryPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:chrome="using:ForestRoute.Controls">
+    <Page.Resources>
+        <Style x:Key="BatteryCard" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource ForestSurface}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource ForestStroke}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Padding" Value="18"/>
+        </Style>
+        <Style x:Key="BatteryTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="18"/><Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <Style x:Key="BatteryCaption" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource ForestMuted}"/>
+            <Setter Property="FontSize" Value="13"/><Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+    </Page.Resources>
+    <Grid RowSpacing="20">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <chrome:SectionHeader x:Name="Header" SectionKey="battery" Heading="Battery" Subtitle="Local battery and power-adapter status."/>
+        <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="16" Padding="0,0,2,4">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Ellipse x:Name="PowerDot" Width="7" Height="7" Fill="{StaticResource ForestMuted}"/>
+                        <TextBlock x:Name="PowerSummary" Text="Reading local battery status…" TextWrapping="Wrap"/>
+                    </StackPanel>
+                    <TextBlock Grid.Column="1" Text="Updates approximately every 20 seconds" Style="{StaticResource BatteryCaption}" VerticalAlignment="Center"/>
+                </Grid>
+                <StackPanel x:Name="BasicPanel" Spacing="16">
+                    <Border Style="{StaticResource BatteryCard}" Padding="36,26" MinHeight="295">
+                        <Grid>
+                            <Path x:Name="HeroWave" Data="M 0,140 C 150,60 165,0 280,48 S 450,110 560,0" Stroke="#75DB4D" StrokeThickness="14"
+                                  Width="560" Height="150" Stretch="Fill" HorizontalAlignment="Right" VerticalAlignment="Top" Opacity="0.13" IsHitTestVisible="False"/>
+                            <Grid ColumnSpacing="48" VerticalAlignment="Center">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="300"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <chrome:BatteryChargeGauge x:Name="BasicChargeGauge" Height="120"/>
+                                <StackPanel Grid.Column="1" Spacing="5" VerticalAlignment="Center">
+                                    <TextBlock Text="BATTERY CHARGE" CharacterSpacing="150" FontWeight="SemiBold" FontSize="12" Foreground="{StaticResource ForestMuted}"/>
+                                    <TextBlock x:Name="BasicCharge" FontSize="72" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="BasicStatus" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                    <TextBlock Text="Current charge level" Style="{StaticResource BatteryCaption}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                    <Grid x:Name="BasicMetrics" ColumnSpacing="14" RowSpacing="14">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Border x:Name="BasicHealthCard" Style="{StaticResource BatteryCard}" MinHeight="194">
+                            <Grid ColumnSpacing="24">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="124"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <chrome:BatteryHealthGauge x:Name="BasicHealthGauge" Height="124"/>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="8">
+                                    <TextBlock Text="Battery health" Style="{StaticResource BatteryTitle}"/>
+                                    <TextBlock Text="Full-charge capacity relative to the battery’s design capacity." Style="{StaticResource BatteryCaption}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <Border x:Name="BasicCyclesCard" Grid.Column="1" Style="{StaticResource BatteryCard}" MinHeight="194">
+                            <Grid ColumnSpacing="26">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="80"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <Border Height="80" CornerRadius="22" Background="#1B3D3C" VerticalAlignment="Center"><FontIcon Glyph="&#xE72C;" FontSize="32" Foreground="#A5DBD1"/></Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="5">
+                                    <TextBlock Text="Cycle count" Style="{StaticResource BatteryTitle}"/>
+                                    <TextBlock x:Name="BasicCycles" FontSize="44" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                    <TextBlock Text="Recorded battery cycles" Style="{StaticResource BatteryCaption}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                    <Border Style="{StaticResource BatteryCard}">
+                        <StackPanel Spacing="14">
+                            <TextBlock Text="Power adapter" Style="{StaticResource BatteryTitle}"/>
+                            <Grid ColumnSpacing="18">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="48"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <Border Height="48" CornerRadius="11" Background="#1B3D3C"><FontIcon Glyph="&#xE83E;" FontSize="26" Foreground="{StaticResource ForestAccent}"/></Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                    <TextBlock x:Name="BasicAdapter" FontWeight="SemiBold" FontSize="16"/>
+                                    <TextBlock x:Name="BasicAdapterDescription" Style="{StaticResource BatteryCaption}"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="2">
+                                    <TextBlock x:Name="BasicWatts" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                                    <TextBlock Text="Adapter wattage" Style="{StaticResource BatteryCaption}" HorizontalAlignment="Right"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+                <StackPanel x:Name="AdvancedPanel" Spacing="16" Visibility="Collapsed">
+                    <Grid x:Name="AdvancedMetrics" ColumnSpacing="14" RowSpacing="14">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Border x:Name="ChargeCard" Style="{StaticResource BatteryCard}" MinHeight="180">
+                            <Grid RowSpacing="20">
+                                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                                <Grid ColumnSpacing="10"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="Charge" Style="{StaticResource BatteryTitle}"/>
+                                    <TextBlock x:Name="AdvancedStatus" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="12" TextWrapping="Wrap"/>
+                                </Grid>
+                                <Grid Grid.Row="1" ColumnSpacing="18" VerticalAlignment="Center">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <chrome:BatteryChargeGauge x:Name="AdvancedChargeGauge" MaxWidth="166"/>
+                                    <TextBlock x:Name="AdvancedCharge" Grid.Column="1" FontSize="38" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                        <Border x:Name="HealthCard" Grid.Column="1" Style="{StaticResource BatteryCard}" MinHeight="180">
+                            <Grid RowSpacing="16">
+                                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                                <TextBlock Text="Battery health" Style="{StaticResource BatteryTitle}"/>
+                                <Grid Grid.Row="1" ColumnSpacing="18">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="94"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <chrome:BatteryHealthGauge x:Name="AdvancedHealthGauge" Height="94"/>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
+                                        <TextBlock Text="Capacity retained" FontWeight="SemiBold" FontSize="16" TextWrapping="Wrap"/>
+                                        <TextBlock Text="Relative to design capacity" Style="{StaticResource BatteryCaption}"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                        <Border x:Name="CyclesCard" Grid.Column="2" Style="{StaticResource BatteryCard}" MinHeight="180">
+                            <StackPanel Spacing="10">
+                                <Grid><TextBlock Text="Cycle count" Style="{StaticResource BatteryTitle}"/><FontIcon Glyph="&#xE72C;" FontSize="16" HorizontalAlignment="Right" Foreground="#A5DBD1"/></Grid>
+                                <TextBlock x:Name="AdvancedCycles" FontSize="46" FontWeight="SemiBold" Margin="0,10,0,0" TextWrapping="Wrap"/>
+                                <TextBlock Text="Recorded cycles" Style="{StaticResource BatteryCaption}"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                    <Grid x:Name="AdvancedDetails" ColumnSpacing="14" RowSpacing="14">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="1.4*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Border x:Name="CapacityCard" Style="{StaticResource BatteryCard}" MinHeight="314">
+                            <StackPanel Spacing="24">
+                                <TextBlock Text="Battery capacity" Style="{StaticResource BatteryTitle}"/>
+                                <StackPanel Spacing="10">
+                                    <Grid><TextBlock Text="Design capacity" Style="{StaticResource BatteryCaption}"/><TextBlock x:Name="DesignCapacity" HorizontalAlignment="Right" FontWeight="SemiBold" FontSize="16"/></Grid>
+                                    <chrome:BatteryCapacityBar x:Name="DesignBar" BarBrush="#608486" AutomationProperties.Name="Design capacity"/>
+                                </StackPanel>
+                                <StackPanel Spacing="10">
+                                    <Grid><TextBlock Text="Full-charge capacity" Style="{StaticResource BatteryCaption}"/><TextBlock x:Name="FullCapacity" HorizontalAlignment="Right" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource ForestAccent}"/></Grid>
+                                    <chrome:BatteryCapacityBar x:Name="FullBar" AutomationProperties.Name="Full-charge capacity relative to design"/>
+                                </StackPanel>
+                                <Border Height="1" Background="{StaticResource ForestStroke}"/>
+                                <Grid ColumnSpacing="16">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <StackPanel Spacing="4"><TextBlock Text="Capacity retained" Style="{StaticResource BatteryCaption}"/><TextBlock x:Name="CapacityRetained" FontSize="32" FontWeight="SemiBold"/></StackPanel>
+                                    <StackPanel Grid.Column="1" Spacing="4" HorizontalAlignment="Right"><TextBlock Text="Capacity difference" Style="{StaticResource BatteryCaption}" HorizontalAlignment="Right"/><TextBlock x:Name="CapacityDifference" FontSize="25" FontWeight="SemiBold" TextWrapping="Wrap"/></StackPanel>
+                                </Grid>
+                                <TextBlock x:Name="CapacityNote" Style="{StaticResource BatteryCaption}"/>
+                            </StackPanel>
+                        </Border>
+                        <Border x:Name="AdapterCard" Grid.Column="1" Style="{StaticResource BatteryCard}">
+                            <StackPanel Spacing="24">
+                                <TextBlock Text="Power adapter" Style="{StaticResource BatteryTitle}"/>
+                                <Grid ColumnSpacing="14">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <Border Height="46" CornerRadius="10" Background="#1B3D3C"><FontIcon Glyph="&#xE83E;" FontSize="25" Foreground="{StaticResource ForestAccent}"/></Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock x:Name="AdvancedAdapter" FontSize="16" FontWeight="SemiBold"/><TextBlock x:Name="AdvancedAdapterDescription" Style="{StaticResource BatteryCaption}"/></StackPanel>
+                                </Grid>
+                                <StackPanel Spacing="12">
+                                    <Grid><TextBlock Text="Adapter wattage" Style="{StaticResource BatteryCaption}"/><TextBlock x:Name="AdvancedWatts" HorizontalAlignment="Right" FontWeight="SemiBold"/></Grid>
+                                    <Border Height="1" Background="{StaticResource ForestStroke}"/>
+                                    <Grid ColumnSpacing="10"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="Charging state" Style="{StaticResource BatteryCaption}"/><TextBlock x:Name="AdapterChargingState" Grid.Column="1" HorizontalAlignment="Right" TextWrapping="Wrap"/></Grid>
+                                    <Border Height="1" Background="{StaticResource ForestStroke}"/>
+                                    <Grid><TextBlock Text="Current charge" Style="{StaticResource BatteryCaption}"/><TextBlock x:Name="AdapterCharge" HorizontalAlignment="Right" FontWeight="SemiBold"/></Grid>
+                                </StackPanel>
+                                <TextBlock Text="Adapter wattage: Not available from these Windows battery APIs. Battery charge rate is not adapter wattage." Style="{StaticResource BatteryCaption}"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                    <Border Background="#142D31" BorderBrush="{StaticResource ForestStroke}" BorderThickness="1" CornerRadius="9" Padding="14,11">
+                        <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <FontIcon Glyph="&#xE946;" FontSize="16" Foreground="{StaticResource ForestMuted}"/>
+                            <TextBlock Grid.Column="1" Text="Per-app energy use: Not available through the public local battery APIs used here. All readings stay on this PC." Style="{StaticResource BatteryCaption}"/>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

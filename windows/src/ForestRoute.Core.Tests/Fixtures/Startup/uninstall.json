@@ -1,0 +1,10 @@
+[
+  { "DisplayName": "Large App", "EstimatedSize": 2097152, "Publisher": "Example", "DisplayVersion": "2.0", "InstallLocation": "C:\\Program Files\\Large App", "UninstallString": "\"C:\\Program Files\\Large App\\uninstall.exe\" /remove", "QuietUninstallString": "\"C:\\Program Files\\Large App\\uninstall.exe\" /quiet" },
+  { "DisplayName": "Small App", "EstimatedSize": 2048, "InstallLocation": "C:\\Small", "QuietUninstallString": "\"C:\\Small\\uninstall.exe\" /silent" },
+  { "DisplayName": "Unknown App", "InstallDate": "20261201", "DisplayIcon": "C:\\Unknown\\icon.exe,0" },
+  { "DisplayName": "Protected App", "EstimatedSize": 0, "NoRemove": 1, "UninstallString": "C:\\protected\\remove.exe" },
+  { "DisplayName": "Hidden Component", "SystemComponent": 1 },
+  { "DisplayName": "Child Update", "ParentKeyName": "Large App" },
+  { "DisplayName": "Security Fix", "ReleaseType": "Security Update" },
+  { "Publisher": "Nameless" }
+]

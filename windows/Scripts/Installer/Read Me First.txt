@@ -1,0 +1,30 @@
+ForestRoute - Read Me First
+
+This build is not code-signed. Windows may show "Windows protected your PC"
+when you open the installer or app. If you trust where you obtained this build,
+click More info, then Run anyway.
+
+Alternatively, right-click the downloaded .exe, choose Properties, tick Unblock
+(if shown), then click Apply and OK. Open the .exe again.
+
+You do not need to disable SmartScreen or Microsoft Defender.
+
+By default, installation is for your Windows account and does not require
+administrator rights. The default folder is %LOCALAPPDATA%\Programs\ForestRoute.
+The Select Destination Location page lets you choose a different folder.
+For a folder that requires administrator rights (such as Program Files), choose
+the all-users option when Setup asks for the install mode, approve the Windows
+permission prompt, and then select that folder on the location page.
+The installer creates Start Menu and desktop shortcuts and includes an
+uninstaller. Uninstall using Windows Settings > Apps or Start Menu > ForestRoute
+> Uninstall ForestRoute.
+
+If installed files remain blocked, open "Fix & Open ForestRoute.cmd" in the
+installed folder. It removes the downloaded-file block from files in that folder
+and launches ForestRoute. It does not change SmartScreen or Defender settings
+and does not request administrator rights. Only use it for a build you trust.
+Unblocking does not add a digital signature or guarantee every warning disappears.
+
+Requires Windows 10 21H2 (build 19044) or later. Choose the x64 installer for
+an Intel/AMD 64-bit PC, or the ARM64 installer for a Windows on Arm PC.
+The .NET and Windows App SDK runtimes are included with the application.
