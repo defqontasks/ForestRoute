@@ -1,0 +1,31 @@
+# ForestRoute additional permission for QuestPDF
+
+Copyright (C) 2026 Sam Smyth
+
+ForestRoute is free software under the **GNU General Public License version 3 only**
+(`GPL-3.0-only`); see [`LICENSE`](LICENSE). This file grants an **additional permission**
+under section 7 of that licence.
+
+## Additional permission
+
+As an additional permission under section 7 of the GNU General Public License
+version 3, the copyright holder of ForestRoute, Sam Smyth, permits you to combine
+or link ForestRoute (or parts of it) with the QuestPDF library, and to convey
+(distribute) the resulting combined work, including built Windows binaries and
+installers that include QuestPDF for PDF report export.
+
+QuestPDF itself remains under its own licence (the QuestPDF Community License,
+or whichever QuestPDF licence applies to you), and that licence continues to
+govern QuestPDF. You must still comply with QuestPDF's licence for the QuestPDF
+part of the combined work.
+
+This permission applies only to combining ForestRoute with QuestPDF. It does not
+change the licence of ForestRoute itself, and it does not extend to any other
+third-party component.
+
+As section 7 allows, anyone who receives a copy of ForestRoute may remove this
+additional permission from that copy or from any part of it.
+
+SPDX expression for ForestRoute under this permission:
+`GPL-3.0-only WITH ForestRoute-QuestPDF-exception`
+(a custom exception identifier, not one registered by SPDX).

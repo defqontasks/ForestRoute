@@ -52,4 +52,4 @@ The Inno script is `Scripts\Installer\ForestRoute.iss`. It requires Windows 10 2
 
 ## Licence
 
-GPL-3.0-only, see the top-level `LICENSE`. Third-party notices: `documents/THIRD-PARTY-NOTICES.md` and the top-level `THIRD-PARTY-NOTICES.md`.
+GPL-3.0-only WITH additional permission for QuestPDF, see the top-level `LICENSE` and `LICENSE-EXCEPTION`. Third-party notices: `documents/THIRD-PARTY-NOTICES.md` and the top-level `THIRD-PARTY-NOTICES.md`.
